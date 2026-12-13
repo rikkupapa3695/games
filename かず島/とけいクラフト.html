@@ -144,6 +144,7 @@
 
 /* T25 G1: 600px幅より大きい画面だけ、選択の箱を左右に並べる。文字サイズは維持。 */
 @media(min-width:601px){
+ main:has(>#menu:not(.hidden)){padding-bottom:6px}
  #menu:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start}
  #menu>h1{grid-column:1;grid-row:1;align-self:center;margin:8px 0}
  #menu>.buddy{grid-column:2;grid-row:1;margin:0}
