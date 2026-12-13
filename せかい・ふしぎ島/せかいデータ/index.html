@@ -1498,8 +1498,9 @@ header #snd{min-width:44px;min-height:44px}
           to = fitView(target),
           began = performance.now();
         // 日付変更線では短い方向へ動かす。
-        while (to[0] - from[0] > 180) to[0] -= 360;
-        while (to[0] - from[0] < -180) to[0] += 360;
+        const fromCenter = from[0] + from[2] / 2;
+        while (to[0] + to[2] / 2 - fromCenter > 180) to[0] -= 360;
+        while (to[0] + to[2] / 2 - fromCenter < -180) to[0] += 360;
         const [fx, fy, fw, fh] = from,
           [tx, ty, tw, th] = to,
           fcx = fx + fw / 2,
