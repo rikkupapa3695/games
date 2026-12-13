@@ -67,6 +67,9 @@
   .result .grid { margin:12px 0 4px; }
   @media (min-width:580px) {
     .answers { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    main:has(>#quiz:not([hidden])) { padding:8px; }
+    main:has(>#quiz:not([hidden])) h1 { margin-bottom:6px; }
+    #quiz { padding:8px; }
   }
   @media (max-width:400px) {
     main { padding:8px; }
@@ -89,7 +92,7 @@ header #snd{font:inherit;color:#fff;background:none;border:2px solid #fff;min-wi
     <div class="menu grid">
       <button class="btn" data-mode="group">🔍 なかまわけ<small>どの なかまかな？</small></button>
       <button class="btn" data-mode="odd">❌ なかまはずれ<small>ちがう なかまを さがそう</small></button>
-      <button class="btn" data-mode="traits">🦵 とくちょうクイズ<small>あしの <ruby>数<rt>かず</rt></ruby>・うまれかた</small></button>
+      <button class="btn" data-mode="traits">🦵 とくちょうクイズ<small><ruby>足<rt>あし</rt></ruby>の <ruby>数<rt>かず</rt></ruby>・<ruby>生<rt>う</rt></ruby>まれ<ruby>方<rt>かた</rt></ruby></small></button>
       <button class="btn" id="openAlbum">📖 ずかん<small id="albumProgress"></small></button>
     </div>
   </section>
@@ -130,7 +133,7 @@ header #snd{font:inherit;color:#fff;background:none;border:2px solid #fff;min-wi
       <button class="btn" data-home>← もどる</button>
       <h2 tabindex="-1" id="albumCount"></h2>
     </div>
-    <p>クイズで あてたいきものが ずかんに のるよ。</p>
+    <p>クイズで <ruby>当<rt>あ</rt></ruby>てたいきものが ずかんに のるよ。</p>
     <div id="albumCards" class="album"></div>
   </section>
   <section class="panel" id="detail" hidden>
@@ -144,64 +147,64 @@ header #snd{font:inherit;color:#fff;background:none;border:2px solid #fff;min-wi
 // あしはおとなで数える。null は答えが種類や数え方で変わるため、該当する出題から外す。
 const ANIMALS = [
   ["dog","イヌ","🐕","mammal",4,"baby",1,"イヌは [赤/あか]ちゃんに おっぱいを あげて そだてるよ。"],
-  ["cat","ネコ","🐈","mammal",4,"baby",1,"ネコは [4本/よんほん]の あしで しずかに あるけるよ。"],
+  ["cat","ネコ","🐈","mammal",4,"baby",1,"ネコは [4本/よんほん]の [足/あし]で しずかに [歩/ある]けるよ。"],
   ["lion","ライオン","🦁","mammal",4,"baby",1,"ライオンの [赤/あか]ちゃんは おっぱいを のんで そだつよ。"],
   ["elephant","ゾウ","🐘","mammal",4,"baby",1,"ゾウは [長/なが]い はなで ものを つかめるよ。"],
-  ["giraffe","キリン","🦒","mammal",4,"baby",1,"キリンは [長/なが]い くびで [高/たか]い [木/き]の はを たべるよ。"],
-  ["panda","パンダ","🐼","mammal",4,"baby",1,"パンダは クマの なかまで、タケを よく たべるよ。"],
-  ["horse","ウマ","🐎","mammal",4,"baby",1,"ウマは [4本/よんほん]の あしで はしるよ。"],
+  ["giraffe","キリン","🦒","mammal",4,"baby",1,"キリンは [長/なが]い [首/くび]で [高/たか]い [木/き]の はを [食/た]べるよ。"],
+  ["panda","パンダ","🐼","mammal",4,"baby",1,"パンダは クマの なかまで、タケを よく [食/た]べるよ。"],
+  ["horse","ウマ","🐎","mammal",4,"baby",1,"ウマは [4本/よんほん]の [足/あし]で [走/はし]るよ。"],
   ["cow","ウシ","🐄","mammal",4,"baby",1,"ウシの [赤/あか]ちゃんは おっぱいを のむよ。"],
   ["monkey","サル","🐒","mammal",null,"baby",1,"サルの [赤/あか]ちゃんも おっぱいで そだつよ。"],
-  ["rabbit","ウサギ","🐇","mammal",4,"baby",1,"ウサギは うしろあしで じめんを けって はねるよ。"],
+  ["rabbit","ウサギ","🐇","mammal",4,"baby",1,"ウサギは [後/うし]ろ[足/あし]で じめんを けって はねるよ。"],
   ["bear","クマ","🐻","mammal",4,"baby",1,"クマの [赤/あか]ちゃんは おっぱいで そだつよ。"],
   ["tiger","トラ","🐅","mammal",4,"baby",1,"トラは ネコの なかまで、するどい つめが あるよ。"],
-  ["mouse","ネズミ","🐁","mammal",4,"baby",1,"ネズミは [前/まえ]ばが のびつづけるよ。"],
+  ["mouse","ネズミ","🐁","mammal",4,"baby",1,"ネズミは まえばが のびつづけるよ。"],
   ["kangaroo","カンガルー","🦘","mammal",null,"baby",2,"カンガルーの [赤/あか]ちゃんは おなかの ふくろで そだつよ。"],
-  ["whale","クジラ","🐋","mammal",0,"baby",2,"クジラは うみに すむけど、[赤/あか]ちゃんを おっぱいで そだてるよ。",true],
+  ["whale","クジラ","🐋","mammal",0,"baby",2,"クジラは [海/うみ]に すむけど、[赤/あか]ちゃんを おっぱいで そだてるよ。",true],
   ["dolphin","イルカ","🐬","mammal",0,"baby",2,"イルカは ひれで およぎ、[赤/あか]ちゃんを おっぱいで そだてるよ。",true],
   ["bat","コウモリ","🦇","mammal",null,"baby",2,"コウモリは とべるけど、[赤/あか]ちゃんを おっぱいで そだてるよ。",true],
   ["chicken","ニワトリ","🐔","bird",2,"egg",1,"ニワトリは たまごを あたためて ひなを かえすよ。"],
-  ["eagle","ワシ","🦅","bird",2,"egg",2,"ワシは つばさを ひろげて [空/そら]を とぶよ。"],
-  ["owl","フクロウ","🦉","bird",2,"egg",1,"フクロウは はねの ついた つばさで とぶよ。"],
-  ["duck","アヒル","🦆","bird",2,"egg",1,"アヒルは あしの みずかきで [水/みず]を かいて およぐよ。"],
-  ["pigeon","ハト","🕊️","bird",2,"egg",1,"ハトには はねの ついた つばさと [2本/にほん]の あしが あるよ。"],
-  ["flamingo","フラミンゴ","🦩","bird",2,"egg",2,"フラミンゴは [長/なが]い あしが [2本/にほん] あるよ。"],
-  ["parrot","オウム","🦜","bird",2,"egg",2,"オウムは まがった くちばしを [上/じょう][手/ず]に つかうよ。"],
-  ["swan","ハクチョウ","🦢","bird",2,"egg",2,"ハクチョウの あしには [水/みず]を かく みずかきが あるよ。"],
-  ["penguin","ペンギン","🐧","bird",2,"egg",2,"ペンギンは [空/そら]を とべないけど、はねが あり、たまごを うむ とりだよ。",true],
-  ["shark","サメ","🦈","fish",0,null,2,"サメは えらで いきを する さかな。たまごを うむ サメも いるよ。",true],
-  ["puffer","フグ","🐡","fish",0,null,1,"フグの なかまには、からだを ふくらませる ものが いるよ。"],
-  ["clownfish","クマノミ","🐠","fish",0,"egg",1,"クマノミは イソギンチャクの そばで くらす さかなだよ。"],
+  ["eagle","ワシ","🦅","bird",2,"egg",2,"ワシは つばさを [広/ひろ]げて [空/そら]を とぶよ。"],
+  ["owl","フクロウ","🦉","bird",2,"egg",1,"フクロウは [羽/はね]の ついた つばさで とぶよ。"],
+  ["duck","アヒル","🦆","bird",2,"egg",1,"アヒルは [足/あし]の みずかきで [水/みず]を かいて およぐよ。"],
+  ["pigeon","ハト","🕊️","bird",2,"egg",1,"ハトには [羽/はね]の ついた つばさと [2本/にほん]の [足/あし]が あるよ。"],
+  ["flamingo","フラミンゴ","🦩","bird",2,"egg",2,"フラミンゴは [長/なが]い [足/あし]が [2本/にほん] あるよ。"],
+  ["parrot","オウム","🦜","bird",2,"egg",2,"オウムは まがった くちばしを [上手/じょうず]に つかうよ。"],
+  ["swan","ハクチョウ","🦢","bird",2,"egg",2,"ハクチョウの [足/あし]には [水/みず]を かく みずかきが あるよ。"],
+  ["penguin","ペンギン","🐧","bird",2,"egg",2,"ペンギンは [空/そら]を とべないけど、[羽/はね]が あり、たまごを [生/う]む [鳥/とり]だよ。",true],
+  ["shark","サメ","🦈","fish",0,null,2,"サメは えらで いきを する [魚/さかな]。たまごを [生/う]む サメも いるよ。",true],
+  ["puffer","フグ","🐡","fish",0,null,1,"フグの なかまには、[体/からだ]を ふくらませる ものが いるよ。"],
+  ["clownfish","クマノミ","🐠","fish",0,"egg",1,"クマノミは イソギンチャクの そばで くらす [魚/さかな]だよ。"],
   ["goldfish","キンギョ","🐟","fish",0,"egg",1,"キンギョは えらで いきを して、ひれで およぐよ。"],
-  ["snake","ヘビ","🐍","reptile",0,null,2,"ヘビは あしが [0本/ぜろほん]で、からだを くねらせて すすむよ。",true],
-  ["crocodile","ワニ","🐊","reptile",4,"egg",2,"ワニは [水/みず]の [中/なか]も およぐけど、りくに たまごを うむよ。",true],
-  ["turtle","カメ","🐢","reptile",null,"egg",2,"カメは こうらが あって、たまごを うむ はちゅうるいだよ。"],
+  ["snake","ヘビ","🐍","reptile",0,null,2,"ヘビは [足/あし]が [0本/ぜろほん]で、[体/からだ]を くねらせて すすむよ。",true],
+  ["crocodile","ワニ","🐊","reptile",4,"egg",2,"ワニは [水/みず]の [中/なか]も およぐけど、りくに たまごを [生/う]むよ。",true],
+  ["turtle","カメ","🐢","reptile",null,"egg",2,"カメは こうらが あって、たまごを [生/う]む はちゅうるいだよ。"],
   ["lizard","トカゲ","🦎","reptile",null,null,2,"トカゲは うろこが ある はちゅうるいだよ。"],
   ["frog","カエル","🐸","amphibian",null,null,2,"カエルの なかまには、オタマジャクシから すがたが かわるものが いるよ。"],
-  ["butterfly","チョウ","🦋","insect",6,"egg",1,"チョウの おとなは、むねに あしが [6本/ろっぽん] あるよ。"],
-  ["bee","ハチ","🐝","insect",6,"egg",1,"ハチは あしが [6本/ろっぽん]の こんちゅうだよ。"],
-  ["ant","アリ","🐜","insect",6,"egg",1,"アリの はたらきアリは、はねが なくても あしが [6本/ろっぽん]の こんちゅうだよ。"],
-  ["ladybug","テントウムシ","🐞","insect",6,"egg",1,"テントウムシの おとなは あしが [6本/ろっぽん] あるよ。"],
-  ["beetle","カブトムシ","🪲","insect",6,"egg",1,"カブトムシは かたい はねと [6本/ろっぽん]の あしを もつよ。"],
-  ["cricket","コオロギ","🦗","insect",6,"egg",1,"コオロギは [6本/ろっぽん]の あしが あり、うしろあしで ジャンプするよ。"],
-  ["mosquito","カ","🦟","insect",6,"egg",2,"カの おとなには あしが [6本/ろっぽん] あるよ。"],
-  ["fly","ハエ","🪰","insect",6,null,2,"ハエには 1くみの とぶ はねと、[6本/ろっぽん]の あしが あるよ。"],
-  ["spider","クモ","🕷️","other",8,"egg",2,"クモの あしは [8本/はっぽん]。[6本/ろっぽん]の こんちゅうとは ちがうよ。",true],
-  ["scorpion","サソリ","🦂","other",8,"baby",3,"サソリの あしは [8本/はっぽん]。はさみは あしに かぞえないよ。",true],
-  ["snail","カタツムリ","🐌","other",null,null,1,"カタツムリは おなかがわを [使/つか]って はいすすむよ。",true],
-  ["worm","ミミズ","🪱","other",0,null,3,"ミミズは あしが なく、からだを のばしたり ちぢめたりして すすむよ。",true],
+  ["butterfly","チョウ","🦋","insect",6,"egg",1,"チョウの [大人/おとな]は、むねに [足/あし]が [6本/ろっぽん] あるよ。"],
+  ["bee","ハチ","🐝","insect",6,"egg",1,"ハチは [足/あし]が [6本/ろっぽん]の こんちゅうだよ。"],
+  ["ant","アリ","🐜","insect",6,"egg",1,"アリの はたらきアリは、[羽/はね]が なくても [足/あし]が [6本/ろっぽん]の こんちゅうだよ。"],
+  ["ladybug","テントウムシ","🐞","insect",6,"egg",1,"テントウムシの [大人/おとな]は [足/あし]が [6本/ろっぽん] あるよ。"],
+  ["beetle","カブトムシ","🪲","insect",6,"egg",1,"カブトムシは かたい [羽/はね]と [6本/ろっぽん]の [足/あし]を もつよ。"],
+  ["cricket","コオロギ","🦗","insect",6,"egg",1,"コオロギは [6本/ろっぽん]の [足/あし]が あり、[後/うし]ろ[足/あし]で ジャンプするよ。"],
+  ["mosquito","カ","🦟","insect",6,"egg",2,"カの [大人/おとな]には [足/あし]が [6本/ろっぽん] あるよ。"],
+  ["fly","ハエ","🪰","insect",6,null,2,"ハエには 1[組/くみ]の とぶ [羽/はね]と、[6本/ろっぽん]の [足/あし]が あるよ。"],
+  ["spider","クモ","🕷️","other",8,"egg",2,"クモの [足/あし]は [8本/はっぽん]。[6本/ろっぽん]の こんちゅうとは ちがうよ。",true],
+  ["scorpion","サソリ","🦂","other",8,"baby",3,"サソリの [足/あし]は [8本/はっぽん]。はさみは [足/あし]に [数/かぞ]えないよ。",true],
+  ["snail","カタツムリ","🐌","other",null,null,1,"カタツムリは おなかがわを つかって はいすすむよ。",true],
+  ["worm","ミミズ","🪱","other",0,null,3,"ミミズは [足/あし]が なく、[体/からだ]を のばしたり ちぢめたりして すすむよ。",true],
   ["octopus","タコ","🐙","other",null,"egg",3,"タコには [8本/はっぽん]の うでが あり、きゅうばんで ものを つかむよ。",true],
   ["squid","イカ","🦑","other",null,"egg",3,"イカは [8本/はっぽん]の うでと、えものを つかまえる [長/なが]い うでが [2本/にほん] あるよ。"],
-  ["crab","カニ","🦀","other",null,"egg",3,"カニの はさみは、いちばん [前/まえ]の あしの さきに あるよ。"],
-  ["shrimp","エビ","🦐","other",null,"egg",3,"エビは かたい からに おおわれた からだを もつよ。"]
+  ["crab","カニ","🦀","other",null,"egg",3,"カニの はさみは、[一番/いちばん] [前/まえ]の [足/あし]の [先/さき]に あるよ。"],
+  ["shrimp","エビ","🦐","other",null,"egg",3,"エビは かたい からに おおわれた [体/からだ]を もつよ。"]
 ].map(([id, name, emoji, group, legs, birth, level, note, surprise = false]) =>
   ({ id, name, emoji, group, legs, birth, level, note, surprise })
 );
 
 const GROUPS = {
-  mammal: "けもの（ほにゅうるい）", bird: "とり", fish: "さかな",
+  mammal: "けもの（ほにゅうるい）", bird: "[鳥/とり]", fish: "[魚/さかな]",
   reptile: "はちゅうるい", amphibian: "りょうせいるい",
-  insect: "こんちゅう", other: "こんちゅうじゃない なかま", bug: "むし"
+  insect: "こんちゅう", other: "こんちゅうじゃない なかま", bug: "[虫/むし]"
 };
 const MODES = { group:"なかまわけ", odd:"なかまはずれ", traits:"とくちょうクイズ" };
 const LEVELS = {
@@ -210,6 +213,10 @@ const LEVELS = {
   hard:{ label:"🔥 むずかしい", max:3, total:10, surprises:4 },
   challenge:{ label:"🏆 チャレンジ", max:3, total:20, surprises:8 }
 };
+function withRuby(text) {
+  return text.replace(/\[([^/\]]+)\/([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
+}
+
 const EASY_GROUPS = ["mammal", "bird", "fish", "bug"];
 const FULL_GROUPS = Object.keys(GROUPS).filter(group => group !== "bug");
 
@@ -284,16 +291,16 @@ function legCount(number) {
 // 問われた分類・特徴への答え。noteとは別に、選択した問題から作る。
 function answerLine(question, quizMode, quizLevel, selected = question.answer) {
   const animal = question.target;
-  if (quizMode === "group") return animal.name + "は " + GROUPS[question.answer] + "。";
-  if (quizMode === "odd") return animal.name + "は " + GROUPS[groupOf(animal, quizLevel)] + "。ほかの 3つは " + GROUPS[question.reference] + "。";
+  if (quizMode === "group") return animal.name + "は " + withRuby(GROUPS[question.answer]) + "。";
+  if (quizMode === "odd") return animal.name + "は " + withRuby(GROUPS[groupOf(animal, quizLevel)]) + "。ほかの 3つは " + withRuby(GROUPS[question.reference]) + "。";
   if (question.trait === "legs") {
     const chosen = question.options.find(option => option.id === selected);
-    return animal.name + "の あしは " + legCount(animal.legs) + "。" +
+    return animal.name + "の <ruby>足<rt>あし</rt></ruby>は " + legCount(animal.legs) + "。" +
       (chosen && chosen.id !== animal.id ? chosen.name + "は " + legCount(chosen.legs) + "。" : "");
   }
-  const baby = "<ruby>赤<rt>あか</rt></ruby>ちゃんで うまれる";
-  return animal.name + "は " + (animal.birth === "egg" ? "たまごから うまれる" : baby) + "。ほかの 3つは " +
-    (animal.birth === "egg" ? baby : "たまごから うまれる") + "。";
+  const baby = "<ruby>赤<rt>あか</rt></ruby>ちゃんで <ruby>生<rt>う</rt></ruby>まれる";
+  return animal.name + "は " + (animal.birth === "egg" ? "たまごから <ruby>生<rt>う</rt></ruby>まれる" : baby) + "。ほかの 3つは " +
+    (animal.birth === "egg" ? baby : "たまごから <ruby>生<rt>う</rt></ruby>まれる") + "。";
 }
 
 // ===== 保存と効果音 =====
@@ -355,11 +362,7 @@ let mode, level, questions, questionIndex, score;
 let phase = "home";
 let lastAlbumCard;
 const NOT = '<span class="neg">じゃない</span>';
-const BIRTH_LABEL = { egg:"たまごから うまれる", baby:"おなかから <ruby>赤<rt>あか</rt></ruby>ちゃんで うまれる" };
-
-function withRuby(text) {
-  return text.replace(/\[([^/\]]+)\/([^\]]+)\]/g, "<ruby>$1<rt>$2</rt></ruby>");
-}
+const BIRTH_LABEL = { egg:"たまごから <ruby>生<rt>う</rt></ruby>まれる", baby:"おなかから <ruby>赤<rt>あか</rt></ruby>ちゃんで <ruby>生<rt>う</rt></ruby>まれる" };
 
 // 空白・句点・括弧の手前でだけ折り返し、ことばとふりがなを一緒に保つ。
 function keepWords(html) {
@@ -421,13 +424,13 @@ function questionText(question) {
   if (mode === "group") return "どの なかま？";
   if (mode === "odd") {
     const name = question.reference === "mammal" ? "けもの" : GROUPS[question.reference];
-    return name + NOT + "のは どれ？";
+    return withRuby(name) + NOT + "のは どれ？";
   }
   if (question.trait === "legs") {
-    return question.value === 0 ? "おとなに あしが ないのは どれ？" : "おとなの あしが " + legCount(question.value) + " なのは どれ？";
+    return question.value === 0 ? "<ruby>大人<rt>おとな</rt></ruby>に <ruby>足<rt>あし</rt></ruby>が ないのは どれ？" : "<ruby>大人<rt>おとな</rt></ruby>の <ruby>足<rt>あし</rt></ruby>が " + legCount(question.value) + " なのは どれ？";
   }
-  if (question.value === "egg") return "たまごから うまれるのは どれ？";
-  return 'たまごから うまれ<span class="neg">ない</span>のは どれ？';
+  if (question.value === "egg") return "たまごから <ruby>生<rt>う</rt></ruby>まれるのは どれ？";
+  return 'たまごから <ruby>生<rt>う</rt></ruby>まれ<span class="neg">ない</span>のは どれ？';
 }
 
 function renderQuestion() {
@@ -439,14 +442,14 @@ function renderQuestion() {
   $("subject").innerHTML = mode === "group" ? animalTile(question.target) : "";
   $("feedback").hidden = true;
   $("next").hidden = true;
-  $("next").textContent = questionIndex + 1 === questions.length ? "けっかを みる" : "つぎへ";
+  $("next").innerHTML = questionIndex + 1 === questions.length ? "けっかを <ruby>見<rt>み</rt></ruby>る" : "つぎへ";
   $("answers").classList.toggle("group-answers", mode === "group");
   $("answers").replaceChildren(...question.options.map(option => {
     const button = document.createElement("button");
     button.className = "btn";
     const isGroup = typeof option === "string";
     button.dataset.answer = isGroup ? option : option.id;
-    button.innerHTML = '<span class="answer-label">' + (isGroup ? keepWords(GROUPS[option]) : animalTile(option)) + '</span>';
+    button.innerHTML = '<span class="answer-label">' + (isGroup ? keepWords(withRuby(GROUPS[option])) : animalTile(option)) + '</span>';
     button.addEventListener("click", () => answer(button.dataset.answer));
     return button;
   }));
@@ -481,7 +484,7 @@ function answer(selected) {
     }
   }
 
-  $("verdict").innerHTML = keepWords((correct ? "○ せいかい！ " : "こたえ：") + answerLine(question, mode, level, selected));
+  $("verdict").innerHTML = keepWords((correct ? "○ せいかい！ " : "<ruby>答<rt>こた</rt></ruby>え：") + answerLine(question, mode, level, selected));
   $("note").innerHTML = keepWords(withRuby(question.target.note));
   $("feedback").hidden = false;
   $("next").hidden = false;
@@ -539,8 +542,8 @@ function openDetail(animal) {
   $("detailName").innerHTML = animalTile(animal);
   const legs = animal.legs === null ? "—" : legCount(animal.legs);
   const birth = BIRTH_LABEL[animal.birth] ?? "—";
-  $("detailBody").innerHTML = '<dl><dt>なかま</dt><dd>' + GROUPS[animal.group] +
-    '</dd><dt>あし</dt><dd>' + legs + '</dd><dt>うまれかた</dt><dd>' + birth +
+  $("detailBody").innerHTML = '<dl><dt>なかま</dt><dd>' + withRuby(GROUPS[animal.group]) +
+    '</dd><dt><ruby>足<rt>あし</rt></ruby></dt><dd>' + legs + '</dd><dt><ruby>生<rt>う</rt></ruby>まれ<ruby>方<rt>かた</rt></ruby></dt><dd>' + birth +
     '</dd></dl><p>' + withRuby(animal.note) + '</p>';
   switchView("detail");
 }
