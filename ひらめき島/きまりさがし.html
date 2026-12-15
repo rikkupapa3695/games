@@ -112,7 +112,7 @@
     #quiz.explaining .qbox svg.fig { max-height:70px; transform:none; }
     #quiz.explaining .qbox { padding:6px; }
     #quiz.explaining .explain { padding:6px 10px; margin-top:8px; }
-    #quiz.explaining .explain .next { padding-top:6px; padding-bottom:6px; }
+    #quiz.explaining .explain .next { padding-top:6px; padding-bottom:6px; margin-top:4px; }
   }
 
 /* T25 G1: 600px幅より大きい画面だけ、選択の箱を左右に並べる。文字サイズは維持。 */
@@ -130,6 +130,15 @@
  #menu .dans .btn{min-width:0;padding:6px 2px}
  #menu>div:last-child{grid-column:1/-1}
 }
+
+/* T30: 表と追加メニューを600pxの高さに収める。 */
+.hyo {border-collapse:collapse;margin:0 auto;font-weight:bold;font-size:1.3rem;}
+.hyo td {border:2px solid var(--ink);min-width:46px;height:38px;padding:2px 10px;background:#fff;}
+.hyo .hole {color:var(--blue);background:#ffd24d;outline:2px solid var(--blue);outline-offset:-3px;}
+.hyo .guide {background:#e6f3d4;}.hyo .hole.guide {background:#ffd24d;}
+#quiz.explaining .hyo {font-size:1.1rem;} #quiz.explaining .hyo td {height:28px;padding:1px 8px;}
+@media(min-width:601px){#menu .modes .btn {min-height:84px;} #menu .levels {gap:8px;} #menu .levels .btn {padding:8px 10px;} #menu .best {font-size:.85rem;line-height:1.5;} }
+@media(min-width:521px) and (max-height:640px){#quiz.explaining:has(.hyo) .explain {font-size:1rem;line-height:1.45;} #quiz.explaining:has(.hyo) .qbox .hyo td {height:24px;} }
 </style>
 </head>
 <body>
@@ -143,7 +152,7 @@
   <!-- ===== メニュー ===== -->
   <section id="menu">
     <h1>きまりさがし</h1>
-    <div class="buddy"><div class="face blk"><i></i></div><div class="say">ならびの「きまり」を みつけて、？を あてよう！</div></div>
+    <div class="buddy"><div class="face blk"><i></i></div><div class="say">ならびの「きまり」を <ruby>見<rt>み</rt></ruby>つけて、？を <ruby>当<rt>あ</rt></ruby>てよう！</div></div>
     <div class="panel">
       <h2>① あそびかたを えらぶ</h2>
       <div class="modes" id="modes"></div>
@@ -185,7 +194,7 @@
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button class="btn" id="again" style="background:#7ed957">もういちど</button>
       <button class="btn" id="tomenu">えらびなおす</button>
-      <a class="btn" href="../index.html" style="text-decoration:none">しまメニューで いえを みる</a>
+      <a class="btn" href="../index.html" style="text-decoration:none">しまメニューで <ruby>家<rt>いえ</rt></ruby>を <ruby>見<rt>み</rt></ruby>る</a>
     </div>
   </section>
 </main>
@@ -224,18 +233,21 @@ function choicesFrom(ans, cands, fmt, n = 4) {
 const SAVE_NS = ["hirameki", "kimari"];   // 保存場所：manabi_craft_v1 → hirameki.kimari
 const PERFECT_SAY = "かんぺき！ きまり はかせ だね！";
 const MODES = [
-  { v:"block", short:"ブロック", label:"🟩 ブロックの ならび", note:"いろの くりかえしを みつけよう" },
-  { v:"num",   short:"かず",     label:"🔢 かずの ならび",     note:"いくつずつ ふえる？ へる？" },
-  { v:"fig",   short:"かたち",   label:"🧱 ふえる かたち",     note:"つぎは ブロック なんこ？" },
+  { v:"block", short:"ブロック", label:"🟩 ブロックの ならび", note:"<ruby>色<rt>いろ</rt></ruby>の くりかえしを <ruby>見<rt>み</rt></ruby>つけよう" },
+  { v:"num",   short:"<ruby>数<rt>かず</rt></ruby>",     label:"🔢 <ruby>数<rt>かず</rt></ruby>の ならび",     note:"いくつずつ ふえる？ へる？" },
+  { v:"fig",   short:"<ruby>形<rt>かたち</rt></ruby>",   label:"🧱 ふえる <ruby>形<rt>かたち</rt></ruby>",     note:"つぎは ブロック <ruby>何<rt>なん</rt></ruby>こ？" },
+  { v:"hyo", short:"ひょう", label:"▦ ひょうの きまり", note:"よこと たての きまりを さがそう" },
 ];
 const LEVELS = [
   { v:1, label:"🌱 かんたん" },
   { v:2, label:"🌿 ふつう" },
   { v:3, label:"🔥 むずかしい" },
+  { v:4, label:"🏆 チャレンジ" },
 ];
 const HINT = {
-  num: { label:"💡 ヒント", html:`となりどうしの かずを ひきざんして みよう。<br>「いくつ ふえた？」が わかると きまりが みえるよ` },
-  fig: { label:"💡 ヒント", html:`1ばんめ・2ばんめ・3ばんめの ブロックの かずを かぞえて、<br>「いくつずつ ふえたか」を しらべよう` },
+  hyo: { label:"💡 ヒント", html:"よこの となり、たての となりを <ruby>引<rt>ひ</rt></ruby>き<ruby>算<rt>ざん</rt></ruby>して みよう。<br>いくつずつ ふえる？ へる？" },
+  num: { label:"💡 ヒント", html:`となりどうしの <ruby>数<rt>かず</rt></ruby>を <ruby>引<rt>ひ</rt></ruby>き<ruby>算<rt>ざん</rt></ruby>して みよう。<br>「いくつ ふえた？」が <ruby>分<rt>わ</rt></ruby>かると きまりが <ruby>見<rt>み</rt></ruby>えるよ` },
+  fig: { label:"💡 ヒント", html:`1<ruby>番目<rt>ばんめ</rt></ruby>・2<ruby>番目<rt>ばんめ</rt></ruby>・3<ruby>番目<rt>ばんめ</rt></ruby>の ブロックの <ruby>数<rt>かず</rt></ruby>を <ruby>数<rt>かぞ</rt></ruby>えて、<br>「いくつずつ ふえたか」を しらべよう` },
 };
 
 // ---------- ブロックの いろ（いろだけで なく マークでも 見分けられるように） ----------
@@ -253,7 +265,7 @@ const UNITS = {
   3: ["ABCB", "AABBC", "ABCDE", "ABBCC", "ABCAC"],
 };
 function genBlock(level) {
-  const unit = pick(UNITS[level]), U = unit.length;
+  const unit = pick(level === 4 ? [...UNITS[2], ...UNITS[3]] : UNITS[level]), U = unit.length;
   const letters = [...new Set(unit)];
   const cols = shuffle([0, 1, 2, 3, 4, 5]).slice(0, letters.length);
   const map = Object.fromEntries(letters.map((L, i) => [L, cols[i]]));
@@ -261,7 +273,7 @@ function genBlock(level) {
   const seq = [...Array(len)].map((_, i) => map[unit[i % U]]);
   let qpos = len - 1;                                     // かんたん：さいご
   if (level === 2 && rnd(2)) qpos = U + rnd(len - U);     // ふつう：うしろ半分の どこか
-  if (level === 3) qpos = rnd(len);                       // むずかしい：どこでも
+  if (level >= 3) qpos = rnd(len);                       // むずかしい：どこでも
   const ans = seq[qpos];
   const wrongs = [...shuffle(cols.filter(c => c !== ans)), ...shuffle([0, 1, 2, 3, 4, 5].filter(c => !cols.includes(c)))].slice(0, 3);
   const list = shuffle([ans, ...wrongs]);
@@ -273,7 +285,7 @@ function genBlock(level) {
   return {
     key: `b:${unit}:${cols}:${len}:${qpos}`,
     visual: `<div class="seq">${seq.map((c, i) => i === qpos ? QCUBE : cube(c)).join("")}</div>`,
-    text: `？に はいる ブロックは どれ？`,
+    text: `？に <ruby>入<rt>はい</rt></ruby>る ブロックは どれ？`,
     choices: list.map(c => cube(c, "big")), correct: list.indexOf(ans),
     explain: `<div class="seq">${groups}</div><div><span class="unit u0">${[...unit].map(L => cube(map[L])).join("")}</span> の ${U}こが くりかえし に なっているよ</div>`,
   };
@@ -284,12 +296,13 @@ const sgn = d => d >= 0 ? `+${d}` : `−${-d}`;
 function genNum(level) {
   const types = level === 1 ? ["add", "add", "sub", "dan"]
               : level === 2 ? ["add", "sub", "dan", "alt", "dbl"]
+              : level === 4 ? ["add", "sub", "dan", "alt", "dbl", "grow", "grow2", "alt2"]
               : ["grow", "grow2", "alt2", "dbl", "add", "sub"];
   const type = pick(types), len = level === 1 ? 5 : 6;
   let seq = [], rule = "", diffLabels = null;
   if (type === "add") {
     const k = level === 1 ? pick([1, 2, 3, 5, 10]) : level === 2 ? 2 + rnd(8) : 11 + rnd(15);
-    const s = 1 + rnd(level === 3 ? 50 : 20);
+    const s = 1 + rnd(level >= 3 ? 50 : 20);
     seq = [...Array(len)].map((_, i) => s + i * k); rule = `${k}ずつ ふえる`;
   } else if (type === "sub") {
     const k = level === 1 ? pick([1, 2, 5, 10]) : level === 2 ? 2 + rnd(8) : 11 + rnd(9);
@@ -299,7 +312,7 @@ function genNum(level) {
     const k = 2 + rnd(8), s = 1 + rnd(3);
     seq = [...Array(len)].map((_, i) => k * (s + i)); rule = `${k}の だん（${k}ずつ ふえる）`;
   } else if (type === "alt") {
-    const a = 1 + rnd(5); let b; do { b = 1 + rnd(5); } while (b === a);
+    const a = 1 + rnd(level === 4 ? 15 : 5); let b; do { b = 1 + rnd(level === 4 ? 15 : 5); } while (b === a);
     seq = [1 + rnd(10)]; for (let i = 1; i < len; i++) seq.push(seq[i - 1] + (i % 2 ? a : b));
     rule = `+${a} と +${b} を じゅんばんに くりかえす`;
   } else if (type === "alt2") {
@@ -308,19 +321,19 @@ function genNum(level) {
     rule = `+${a}、−${b} を くりかえす`;
   } else if (type === "dbl") {
     const s = 1 + rnd(3), L = level === 2 ? 5 : 6;
-    seq = [...Array(L)].map((_, i) => s * 2 ** i); rule = `まえの かずの 2ばい（おなじ かずを たす）`;
+    seq = [...Array(L)].map((_, i) => s * 2 ** i); rule = `<ruby>前<rt>まえ</rt></ruby>の <ruby>数<rt>かず</rt></ruby>の 2ばい（<ruby>同<rt>おな</rt></ruby>じ <ruby>数<rt>かず</rt></ruby>を <ruby>足<rt>た</rt></ruby>す）`;
     diffLabels = seq.slice(1).map(() => "×2");
   } else if (type === "grow") {
     seq = [1 + rnd(5)]; for (let i = 1; i < len; i++) seq.push(seq[i - 1] + i);
-    rule = `ふえる かずが 1ずつ ふえる（+1、+2、+3…）`;
+    rule = `ふえる <ruby>数<rt>かず</rt></ruby>が 1ずつ ふえる（+1、+2、+3…）`;
   } else {   // grow2
     seq = [1 + rnd(5)]; for (let i = 1; i < len; i++) seq.push(seq[i - 1] + 2 * i);
-    rule = `ふえる かずが 2ずつ ふえる（+2、+4、+6…）`;
+    rule = `ふえる <ruby>数<rt>かず</rt></ruby>が 2ずつ ふえる（+2、+4、+6…）`;
   }
   const L = seq.length;
   let qpos = L - 1;
   if (level === 2 && rnd(2)) qpos = 1 + rnd(L - 1);
-  if (level === 3) qpos = 1 + rnd(L - 1);
+  if (level >= 3) qpos = 1 + rnd(L - 1);
   const ans = seq[qpos];
   const d = qpos > 0 ? Math.abs(seq[qpos] - seq[qpos - 1]) : 1;
   const near = pick([ans + 1, ans - 1]);
@@ -333,7 +346,7 @@ function genNum(level) {
   return {
     key: `n:${seq}:${qpos}`,
     visual: row(false),
-    text: `？に はいる かずは どれ？`,
+    text: `？に <ruby>入<rt>はい</rt></ruby>る <ruby>数<rt>かず</rt></ruby>は どれ？`,
     choices, correct,
     explain: row(true) + `<div>きまり：<b>${rule}</b></div>`,
   };
@@ -345,10 +358,10 @@ const FIG = {
   row2:    { rule:"2こずつ ふえる（よこに のびる）",          f:n => cells(n, 2, (x, y) => true) },
   triple:  { rule:"3こずつ ふえる",                         f:n => cells(3, n, (x, y) => true) },
   L:       { rule:"2こずつ ふえる（たてと よこに 1こずつ）",  f:n => cells(n, n, (x, y) => x === 0 || y === 0) },
-  stairs:  { rule:"ふえる かずが 1ずつ ふえる（+2、+3、+4…）", f:n => cells(n, n, (x, y) => y <= x) },
+  stairs:  { rule:"ふえる <ruby>数<rt>かず</rt></ruby>が 1ずつ ふえる（+2、+3、+4…）", f:n => cells(n, n, (x, y) => y <= x) },
   square:  { rule:"たて × よこ（2×2、3×3…）",              f:n => cells(n, n, (x, y) => true) },
   plus:    { rule:"4こずつ ふえる（4ほうこうに 1こずつ）",    f:n => { const c = [[0, 0]]; for (let k = 1; k < n; k++) c.push([k, 0], [-k, 0], [0, k], [0, -k]); return c; } },
-  pyramid: { rule:"ふえる かずが 2ずつ ふえる（+3、+5、+7…）", f:n => { const c = []; for (let y = 0; y < n; y++) for (let x = -(n - 1 - y); x <= n - 1 - y; x++) c.push([x, y]); return c; } },
+  pyramid: { rule:"ふえる <ruby>数<rt>かず</rt></ruby>が 2ずつ ふえる（+3、+5、+7…）", f:n => { const c = []; for (let y = 0; y < n; y++) for (let x = -(n - 1 - y); x <= n - 1 - y; x++) c.push([x, y]); return c; } },
 };
 function cells(w, h, ok) { const c = []; for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) if (ok(x, y)) c.push([x, y]); return c; }
 const FIG_LV = { 1:["tower", "row2", "triple", "L"], 2:["stairs", "square", "plus", "L"], 3:["stairs", "square", "plus", "pyramid", "triple"] };
@@ -369,7 +382,7 @@ function figSvg(cs, size, color, hl = null, maxPx = 90) {
   return s + `</svg>`;
 }
 function genFig(level) {
-  const type = pick(FIG_LV[level]), F = FIG[type];
+  const type = pick(level === 4 ? Object.keys(FIG) : FIG_LV[level]), F = FIG[type];
   const s = level === 1 ? 1 + rnd(3) : 1 + rnd(2);        // 何ばんめから 見せるか
   const ask = s + 3 + (level === 1 ? 0 : rnd(2));         // つぎ、または 1つ とばした先
   const cnt = n => F.f(n).length;
@@ -379,7 +392,7 @@ function genFig(level) {
   const lastDiff = cnt(s + 2) - cnt(s + 1);
   const linear = cnt(s + 2) + lastDiff * (ask - s - 2);   // 「おなじ だけ ふえる」と おもった まちがい
   const { choices, correct } = choicesFrom(ans, [linear, ans + 1, ans - 1, ans + lastDiff, ans - lastDiff, ans + 2], String);
-  const card = (n, inner) => `<div class="figcard"><div class="figbox">${inner}</div><div class="figlab">${n}ばんめ</div></div>`;
+  const card = (n, inner) => `<div class="figcard"><div class="figbox">${inner}</div><div class="figlab">${n}<ruby>番目<rt>ばんめ</rt></ruby></div></div>`;
   // かいせつ：数の ならびと ふえかた、こたえの かたち（ふえた ブロックは きいろ）
   const seqN = []; for (let n = s; n <= ask; n++) seqN.push(n);
   const nums = `<div class="nums">` + seqN.map((n, i) =>
@@ -389,13 +402,42 @@ function genFig(level) {
   return {
     key: `f:${type}:${s}:${ask}`,
     visual: shown.map(n => card(n, figSvg(F.f(n), size, color))).join("") + card(ask, `<span class="qbig">？</span>`),
-    text: `${ask}ばんめは ブロック なんこ？` + (ask > s + 3 ? `<br><small>（${s + 3}ばんめの つぎ だよ）</small>` : ""),
+    text: `${ask}<ruby>番目<rt>ばんめ</rt></ruby>は ブロック <ruby>何<rt>なん</rt></ruby>こ？` + (ask > s + 3 ? `<br><small>（${s + 3}<ruby>番目<rt>ばんめ</rt></ruby>の つぎ だよ）</small>` : ""),
     choices, correct,
-    explain: nums + `<div class="row">${figSvg(F.f(ask), 12, color, hl, 80)}<div>きまり：<b>${F.rule}</b><br><small>きいろ＝${ask - 1}ばんめから ふえた ブロック</small></div></div>`,
+    explain: nums + `<div class="row">${figSvg(F.f(ask), 12, color, hl, 80)}<div>きまり：<b>${F.rule}</b><br><small><ruby>黄色<rt>きいろ</rt></ruby>＝${ask - 1}<ruby>番目<rt>ばんめ</rt></ruby>から ふえた ブロック</small></div></div>`,
   };
 }
 
-const GEN = { block: genBlock, num: genNum, fig: genFig };
+
+// ④ ひょうの きまり。各行・各列は等差数列。
+function genHyo(level, forcedType) {
+  const hard = level >= 3, rows = 3, cols = hard ? 4 : 3;
+  const type = forcedType || pick(["add", "mul"]);
+  let a, b, start, rowStart, colStart;
+  if (type === "add") {
+    const pool = level === 1 ? [1,2,3,4,5,10] : level === 2 ? [2,3,4,5,6,7,8,9] : [3,4,5,6,7,8,9,10,11,12,13,14,15];
+    a = pick(pool); do { b = pick(pool); } while (a === b);
+    if (hard && rnd(2)) b = -b;
+    start = 1 + rnd(20) + (b < 0 ? -b * (rows - 1) : 0);
+  } else {
+    // 九九の一部。かんたんは行・列とも1〜5の中から選ぶ。
+    const max = level === 1 ? 5 : 9;
+    rowStart = 1 + rnd(max - rows + 1); colStart = 1 + rnd(max - cols + 1);
+  }
+  const grid = Array.from({length:rows}, (_,r) => Array.from({length:cols}, (_,c) => type === "add" ? start + r*b + c*a : (rowStart+r)*(colStart+c)));
+  let r = rows-1, c = cols-1;
+  if (level > 1) { r = rnd(rows); c = rnd(cols); }
+  const ans = grid[r][c], dx = type === "add" ? a : rowStart+r, dy = type === "add" ? b : colStart+c;
+  const {choices,correct} = choicesFrom(ans, [ans+dx,ans-dx,ans+dy,ans-dy,ans+1,ans-1], String);
+  const table = solved => '<table class="hyo"><tbody>' + grid.map((row,ri) => '<tr>' + row.map((x,ci) => '<td class="' + (ri===r&&ci===c?'hole ': '') + (solved&&(ri===r||ci===c)?'guide':'') + '">' + (!solved&&ri===r&&ci===c?'？':x) + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+  const rr = c ? c-1 : c+1, cc = r ? r-1 : r+1;
+  const calc = (v,delta) => v + (delta>=0?' ＋ ':' − ') + Math.abs(delta) + ' ＝ ' + ans;
+  const horizontal = calc(grid[r][rr], (c-rr)*dx), vertical = calc(grid[cc][c], (r-cc)*dy);
+  const step = n => Math.abs(n) + 'ずつ ' + (n>=0?'ふえる':'へる');
+  return {key:'h:'+type+':'+grid.flat()+':'+r+':'+c, visual:table(false), text:'？に <ruby>入<rt>はい</rt></ruby>る <ruby>数<rt>かず</rt></ruby>は どれ？',choices,correct,
+    explain:table(true)+'<div><ruby>右<rt>みぎ</rt></ruby>へ '+step(dx)+(type==='mul'?'（'+dx+'の だん）':'')+'<br><ruby>下<rt>した</rt></ruby>へ '+step(dy)+'<br>よこ：'+horizontal+'<br>たて：'+vertical+'</div>'};
+}
+const GEN = { block: genBlock, num: genNum, fig: genFig, hyo: genHyo };
 
 
 // ============================================================
@@ -403,8 +445,9 @@ const GEN = { block: genBlock, num: genNum, fig: genFig };
 // ============================================================
 const SAVE_KEY = "manabi_craft_v1";   // 島メニュー・ほかのアプリと共通
 const QUESTIONS = 10;
+const questionCount = () => level === 4 ? 20 : QUESTIONS;
 const BONUS_PERFECT = 5;
-const PRAISE = ["すごい！", "ナイス！", "その ちょうし！", "てんさい！", "かんぺき！", "やるね！"];
+const PRAISE = ["すごい！", "ナイス！", "その ちょうし！", "<ruby>天才<rt>てんさい</rt></ruby>！", "かんぺき！", "やるね！"];
 function load() { try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; } }
 function save(d) { try { localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) {} }
 function data() {
@@ -442,7 +485,7 @@ const SND_OK = [880, 1320], SND_NG = [220, 160], SND_END = [660, 880, 1100, 1320
 // ============================================================
 // メニュー
 // ============================================================
-let mode = MODES[0].v, level = mine(data()).level || 1;
+let mode = "block", level = mine(data()).level || 1;
 function renderMenu() {
   const mb = $("modes"); mb.innerHTML = "";
   MODES.forEach(m => {
@@ -461,8 +504,8 @@ function renderMenu() {
     lb.appendChild(b);
   });
   const best = mine(data()).best;
-  $("best").innerHTML = "🏅 ベスト（10もんで なんもん せいかい／むずかしさ じゅん）：<br>" +
-    MODES.map(m => `${m.short} ${LEVELS.map(l => best[`${m.v}:${l.v}`] ?? "－").join("／")}`).join("　｜　");
+  $("best").innerHTML = "🏅 ベスト（🌱／🌿／🔥は 10もん、🏆は 20もん）：<br>" +
+    MODES.map(m => `${m.short} ${LEVELS.map(l => (l.v === 4 ? "🏆" : "") + (best[`${m.v}:${l.v}`] ?? "－")).join("／")}`).join("　｜　");
 }
 
 // ============================================================
@@ -475,13 +518,17 @@ let roundId = 0;   // やめる・やりなおしで ふえる。前の回の「
 function makeQuestions() {
   const out = [], seen = new Set();
   let guard = 0;
-  while (out.length < QUESTIONS) {
-    const q = GEN[mode](level);
+  while (out.length < questionCount()) {
+    const q = mode === "hyo" && level === 4 ? genHyo(level, out.length < 10 ? "add" : "mul") : GEN[mode](level);
+    if (level === 4 && seen.has(q.key)) {
+      if (++guard > 20000) throw new Error("チャレンジの もんだいを つくれませんでした");
+      continue;
+    }
     if (seen.has(q.key) && guard++ < 400) continue;
     if (out.length && out[out.length - 1].key === q.key && guard++ < 800) continue;   // つづけて 同じは さける
     seen.add(q.key); out.push(q);
   }
-  return out;
+  return level === 4 ? shuffle(out) : out;
 }
 
 function startQuiz() {
@@ -522,7 +569,7 @@ function answer(i, btn) {
     score++; earned++;
     const d = data(); d.blocks += 1; save(d); showTotal();
     btn.classList.add("right"); qb.classList.add("okflash"); beep(SND_OK);
-    const p = document.createElement("div"); p.className = "plus"; p.textContent = "+1🧱 " + pick(PRAISE); qb.appendChild(p);
+    const p = document.createElement("div"); p.className = "plus"; p.innerHTML = "+1🧱 " + pick(PRAISE); qb.appendChild(p);
     const rid = roundId;
     setTimeout(() => { if (rid === roundId) next(); }, 1000);
   } else {
@@ -538,7 +585,7 @@ function showExplain() {
   $("answer").innerHTML = "";
   $("hintbox").classList.add("hidden");
   $("quiz").classList.add("explaining");
-  ex.innerHTML = `<div>こたえは <b style="font-size:1.3em">${cur.choices[cur.correct]}</b></div>` + cur.explain +
+  ex.innerHTML = `<div><ruby>答<rt>こた</rt></ruby>えは <b style="font-size:1.3em">${cur.choices[cur.correct]}</b></div>` + cur.explain +
     `<div class="chosen">（えらんだのは ${chosenHtml}）</div>`;
   ex.classList.remove("hidden");
   const nb = document.createElement("button");
@@ -560,7 +607,7 @@ function finish() {
   $("rscore").textContent = `${score} / ${qs.length} もん せいかい`;
   $("rdetail").innerHTML = (bonus ? `ぜんもん せいかい ボーナス +${bonus}🧱<br>` : "") + (newBest ? "🏅 ベスト きろく！<br>" : "") +
     `もらった ブロック：<b>${earned}こ</b>（ぜんぶで ${d.blocks}こ）`;
-  $("rsay").textContent = score === qs.length ? PERFECT_SAY : score >= 7 ? "いいかんじ！ もう ちょっとで ぜんもん せいかい！" : "まちがえた ところは かいせつを みて もういちど！";
+  $("rsay").innerHTML = score === qs.length ? PERFECT_SAY : score >= qs.length * .7 ? "いいかんじ！ もう ちょっとで ぜんもん せいかい！" : "まちがえた ところは かいせつを <ruby>見<rt>み</rt></ruby>て もういちど！";
 }
 
 // ============================================================
