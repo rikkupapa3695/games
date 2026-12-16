@@ -65,7 +65,25 @@
   .album-detail dd { margin:0; text-align:left; }
   .result { text-align:center; }
   .result .grid { margin:12px 0 4px; }
+  .answers.all-answers { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .all-answers .emoji { font-size:42px; }
+  .answers.all-answers .btn { padding:3px 4px 3px 23px; font-size:.95rem; }
+  .all-answers .btn[aria-pressed="true"] { background:#ffe59a; border-color:#805600; }
+  .all-answers .btn.correct { background:#b6ea9d; border-color:#286628; }
+  .all-answers .btn.incorrect { background:#f8cccc; border-color:#a22e2e; }
+  .all-feedback p { font-size:.9rem; line-height:1.8; margin:0; }
+  .all-feedback .explanation { display:block; word-break:keep-all; overflow-wrap:anywhere; }
+  #checkAll:disabled { opacity:.5; cursor:default; }
+  @media (max-width:579px) {
+    .answers.all-answers { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #quiz:has(.all-answers) .question { margin-top:18px; }
+  }
   @media (min-width:580px) {
+    main:has(.all-answers):has(>#quiz:not([hidden])) h1 { display:none; }
+    #quiz:has(.all-answers) .question { font-size:1.1rem; line-height:1.6; margin:4px 0 6px; }
+    .all-answers .emoji { font-size:32px; }
+    .answers.all-answers .animal { line-height:1.5; }
+    .all-feedback p { line-height:1.7; }
     .answers { grid-template-columns:repeat(4,minmax(0,1fr)); }
     main:has(>#quiz:not([hidden])) { padding:8px; }
     main:has(>#quiz:not([hidden])) h1 { margin-bottom:6px; }
@@ -78,11 +96,36 @@
 
 /* T25 G2: 共通の音スイッチ */
 header #snd{font:inherit;color:#fff;background:none;border:2px solid #fff;min-width:44px;min-height:44px;padding:6px 10px;flex-shrink:0;cursor:pointer}
-</style>
+
+:root{--bg:#173a1d;--isl:#2c6434}
+
+/* T34 共通 ここから */
+body{background:var(--bg) repeating-linear-gradient(90deg,transparent 0 46px,#00000014 46px 48px)}
+header{background:var(--isl)!important;box-shadow:inset 0 -4px #0b1a10}
+.vLogo{display:block;image-rendering:pixelated;flex:none}
+header a{gap:8px;display:inline-flex!important;align-items:center;font-weight:bold}
+header a .vLogo{width:26px;height:26px}
+#feedback #check,#feedback #next,#latlonHelp{position:relative}
+#feedback #check::after,#feedback #next::after,#latlonHelp::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+button:disabled,button[aria-disabled="true"]{opacity:1!important}
+button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled="true"]:not(.correct):not(.incorrect){opacity:1;color:#38443b;background-color:#c5c3ae;box-shadow:none;cursor:default}
+.pad .ok:disabled{color:#38443b;background:#c5c3ae;box-shadow:none;cursor:default}
+@media(min-width:1000px) and (min-height:640px){
+ html{font-size:clamp(18px,min(1.75vw,2.9vh),26px)}
+ main{max-width:min(1240px,96vw)}
+ .btn{font-size:1.05rem}
+ dialog{font-size:1rem}
+ main:has(>#home:not([hidden]):not(.hidden)){min-height:calc(100dvh - 90px);display:flex;flex-direction:column;justify-content:center}
+}
+/* T34 共通 ここまで */
+
+/* T34 このアプリ */
+@media(min-width:1000px) and (min-height:640px){.menu .btn{min-height:100px}.emoji{font-size:100px}.all-answers .emoji{font-size:48px}.answers.all-answers .btn{font-size:1rem}.album .btn{min-height:160px}.all-feedback{font-size:.9rem}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23e8a33d%22%2F%3E%3Cpath%20d%3D%22M0%200h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M8%208h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234aa3df%22%2F%3E%3Cpath%20d%3D%22M8%200h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M16%208h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%235cb85c%22%2F%3E%3Cpath%20d%3D%22M0%208h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M8%2016h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a66bd3%22%2F%3E%3Cpath%20d%3D%22M8%208h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M16%2016h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3C%2Fsvg%3E">
 </head>
 <body>
 <header>
-  <a href="../index.html">← しまメニュー</a>
+  <a href="../index.html"><img class="vLogo" alt="" width="26" height="26" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23e8a33d%22%2F%3E%3Cpath%20d%3D%22M0%200h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M8%208h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234aa3df%22%2F%3E%3Cpath%20d%3D%22M8%200h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M16%208h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%235cb85c%22%2F%3E%3Cpath%20d%3D%22M0%208h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M8%2016h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a66bd3%22%2F%3E%3Cpath%20d%3D%22M8%208h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M16%2016h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3C%2Fsvg%3E">← しまメニュー</a>
   <span class="total">🧱 <span id="total">0</span></span>
 <button id="snd" aria-label="おとを きりかえる">🔊</button></header>
 <main>
@@ -94,6 +137,7 @@ header #snd{font:inherit;color:#fff;background:none;border:2px solid #fff;min-wi
       <button class="btn" data-mode="odd">❌ なかまはずれ<small>ちがう なかまを さがそう</small></button>
       <button class="btn" data-mode="traits">🦵 とくちょうクイズ<small><ruby>足<rt>あし</rt></ruby>の <ruby>数<rt>かず</rt></ruby>・<ruby>生<rt>う</rt></ruby>まれ<ruby>方<rt>かた</rt></ruby></small></button>
       <button class="btn" id="openAlbum">📖 ずかん<small id="albumProgress"></small></button>
+      <button class="btn" data-mode="all">🔎 ぜんぶ さがせ<small><ruby>当<rt>あ</rt></ruby>てはまる いきものを ぜんぶ えらぼう</small></button>
     </div>
   </section>
   <section class="panel" id="difficulty" hidden>
@@ -112,6 +156,7 @@ header #snd{font:inherit;color:#fff;background:none;border:2px solid #fff;min-wi
     <h2 class="question" id="prompt" tabindex="-1"></h2>
     <div id="subject" class="subject" hidden></div>
     <div id="answers" class="grid answers"></div>
+    <button class="btn next" id="checkAll" hidden disabled>これで いい</button>
     <div id="feedback" class="feedback" hidden>
       <strong id="verdict" tabindex="-1"></strong>
       <p id="note"></p>
@@ -196,7 +241,28 @@ const ANIMALS = [
   ["octopus","タコ","🐙","other",null,"egg",3,"タコには [8本/はっぽん]の うでが あり、きゅうばんで ものを つかむよ。",true],
   ["squid","イカ","🦑","other",null,"egg",3,"イカは [8本/はっぽん]の うでと、えものを つかまえる [長/なが]い うでが [2本/にほん] あるよ。"],
   ["crab","カニ","🦀","other",null,"egg",3,"カニの はさみは、[一番/いちばん] [前/まえ]の [足/あし]の [先/さき]に あるよ。"],
-  ["shrimp","エビ","🦐","other",null,"egg",3,"エビは かたい からに おおわれた [体/からだ]を もつよ。"]
+  ["shrimp","エビ","🦐","other",null,"egg",3,"エビは かたい からに おおわれた [体/からだ]を もつよ。"],
+  // T32: 照合した出典と欠測の理由は tools/source/t32-20261216/sources.json。
+  ["tuna","マグロ","🐟","fish",0,"egg",1,"マグロは せかいの [海/うみ]を およぎまわるよ。"],
+  ["medaka","メダカ","🐟","fish",0,"egg",1,"メダカは [水草/みずくさ]などに たまごを つけるよ。"],
+  ["eel","ウナギ","🐟","fish",0,"egg",2,"ウナギは [海/うみ]で たまごを [生/う]む [魚/さかな]だよ。",true],
+  ["ray","エイ","🐟","fish",0,null,2,"エイの なかまには、[赤/あか]ちゃんを [生/う]むものが いるよ。",true],
+  ["seahorse","タツノオトシゴ","🐟","fish",0,"egg",2,"タツノオトシゴは オスが おなかの ふくろで たまごを まもるよ。",true],
+  ["newt","イモリ","🦎","amphibian",4,"egg",2,"イモリは [水/みず]の [中/なか]に たまごを [生/う]むよ。"],
+  ["salamander","サンショウウオ","🦎","amphibian",null,null,2,"サンショウウオは しめった ばしょで くらす なかまだよ。"],
+  ["gecko","ヤモリ","🦎","reptile",4,null,2,"ヤモリの なかまには、たまごではなく [赤/あか]ちゃんを [生/う]むものも いるよ。",true],
+  ["chameleon","カメレオン","🦎","reptile",4,null,2,"カメレオンは [左右/さゆう]の [目/め]を べつべつに うごかせるよ。"],
+  ["dragonfly","トンボ","🪰","insect",6,"egg",1,"トンボの [大人/おとな]には [羽/はね]が 2[組/くみ] あるよ。"],
+  ["cicada","セミ","🪰","insect",6,"egg",1,"セミの メスは [木/き]の えだなどに たまごを [生/う]むよ。"],
+  ["mantis","カマキリ","🦗","insect",6,"egg",1,"カマキリは [前/まえ]の [足/あし]で えものを つかまえるよ。"],
+  ["grasshopper","バッタ","🦗","insect",6,"egg",1,"バッタは [後/うし]ろ[足/あし]で ジャンプするよ。"],
+  ["zebra","シマウマ","🦓","mammal",4,"baby",1,"シマウマは ウマの なかまで、[体/からだ]に しまもようが あるよ。"],
+  ["hedgehog","ハリネズミ","🦔","mammal",null,"baby",2,"ハリネズミは [体/からだ]を まるめて はりで [自分/じぶん]を まもるよ。"],
+  ["platypus","カモノハシ","🦫","mammal",4,"egg",3,"カモノハシは たまごを [生/う]む けものの なかまだよ。",true],
+  ["ostrich","ダチョウ","🐦","bird",2,"egg",2,"ダチョウは [空/そら]を とべないけど、[足/あし]で はやく [走/はし]れるよ。",true],
+  ["swallow","ツバメ","🐦","bird",2,"egg",1,"ツバメは どろで すを [作/つく]るよ。"],
+  ["pillbug","ダンゴムシ","🐛","other",14,"egg",2,"ダンゴムシの [大人/おとな]には [足/あし]が [14本/じゅうよんほん] あるよ。",true],
+  ["centipede","ムカデ","🐛","other",null,"egg",3,"ムカデは [体/からだ]の ふしごとに 1[組/くみ]ずつ [足/あし]が あるよ。",true]
 ].map(([id, name, emoji, group, legs, birth, level, note, surprise = false]) =>
   ({ id, name, emoji, group, legs, birth, level, note, surprise })
 );
@@ -206,7 +272,7 @@ const GROUPS = {
   reptile: "はちゅうるい", amphibian: "りょうせいるい",
   insect: "こんちゅう", other: "こんちゅうじゃない なかま", bug: "[虫/むし]"
 };
-const MODES = { group:"なかまわけ", odd:"なかまはずれ", traits:"とくちょうクイズ" };
+const MODES = { group:"なかまわけ", odd:"なかまはずれ", traits:"とくちょうクイズ", all:"ぜんぶ さがせ" };
 const LEVELS = {
   easy:{ label:"🌱 かんたん", max:1, total:10, surprises:0 },
   normal:{ label:"🌍 ふつう", max:2, total:10, surprises:2 },
@@ -238,6 +304,7 @@ function sample(values, random) {
 }
 
 function makeRound(mode, level, random = Math.random) {
+  if (mode === "all") return makeAllRound(level, random);
   const difficulty = LEVELS[level];
   const pool = ANIMALS.filter(animal => animal.level <= difficulty.max);
   const groups = level === "easy" ? EASY_GROUPS : FULL_GROUPS;
@@ -284,8 +351,81 @@ function makeRound(mode, level, random = Math.random) {
 }
 
 function legCount(number) {
-  const readings = {0:"ぜろほん", 2:"にほん", 4:"よんほん", 6:"ろっぽん", 8:"はっぽん"};
+  const readings = {0:"ぜろほん", 2:"にほん", 4:"よんほん", 6:"ろっぽん", 8:"はっぽん", 14:"じゅうよんほん"};
   return "<ruby>" + number + "本<rt>" + readings[number] + "</rt></ruby>";
+}
+
+// 同じ条件と6ぴきの組を、並び順によらず同じ問題として扱う。
+function allKey(question) {
+  return [question.trait, question.value, ...question.options.map(a => a.id).sort()].join(":");
+}
+
+function allMatches(animal, trait, value, level) {
+  return (trait === "group" ? groupOf(animal, level) : animal[trait]) === value;
+}
+
+function makeAllRound(level, random) {
+  const pool = ANIMALS.filter(a => a.level <= LEVELS[level].max);
+  const groups = level === "easy" ? EASY_GROUPS : FULL_GROUPS;
+  const conditions = groups.map(value => ({trait:"group", value}));
+  if (["hard", "challenge"].includes(level)) {
+    for (const trait of ["legs", "birth"]) {
+      for (const value of new Set(pool.map(a => a[trait]).filter(v => v !== null))) conditions.push({trait, value});
+    }
+  }
+  const groupTraps = {
+    mammal:["bird"], bird:["mammal", "insect"], fish:["mammal", "bird"],
+    reptile:["amphibian", "fish"], amphibian:["reptile", "fish"], insect:["other"], other:["insect"], bug:["bird"]
+  };
+  const plans = conditions.map(condition => {
+    const {trait, value} = condition;
+    const known = pool.filter(a => trait === "group" || a[trait] !== null);
+    const yes = known.filter(a => allMatches(a, trait, value, level));
+    const no = known.filter(a => !allMatches(a, trait, value, level));
+    let traps = no;
+    if (trait === "group") {
+      const familiarTraps = {bird:["bat"], fish:["whale", "dolphin"], insect:["spider"]}[value] || [];
+      const preferred = no.filter(a => familiarTraps.includes(a.id));
+      traps = preferred.length ? preferred : no.filter(a => groupTraps[value]?.includes(a.group));
+    }
+    return {...condition, yes, no, traps};
+  }).filter(p => p.yes.length >= 2 && p.no.length >= 2 && p.traps.length);
+  const result = [], seen = new Set();
+  // ラウンド内の重複は、再抽選に頼らず別の組に置き換える。
+  while (result.length < LEVELS[level].total) {
+    for (const plan of shuffle(plans, random)) {
+      const count = 2 + Math.floor(random() * (Math.min(4, plan.yes.length) - 1));
+      const yes = shuffle(plan.yes, random).slice(0, count);
+      const trap = sample(plan.traps, random);
+      const no = [trap, ...shuffle(plan.no.filter(a => a.id !== trap.id), random).slice(0, 5 - count)];
+      const q = {trait:plan.trait, value:plan.value, options:shuffle([...yes, ...no], random), answers:yes.map(a => a.id), trap:trap.id};
+      if (seen.has(allKey(q))) {
+        search: for (let i = 0; i < q.options.length; i++) {
+          const original = q.options[i];
+          if (original.id === trap.id) continue;
+          const candidates = q.answers.includes(original.id) ? plan.yes : plan.no;
+          for (const replacement of candidates) {
+            if (q.options.some(a => a.id === replacement.id)) continue;
+            q.options[i] = replacement;
+            if (!seen.has(allKey(q))) {
+              q.answers = q.options.filter(a => allMatches(a, q.trait, q.value, level)).map(a => a.id);
+              break search;
+            }
+            q.options[i] = original;
+          }
+        }
+      }
+      if (!seen.has(allKey(q))) { seen.add(allKey(q)); result.push(q); }
+      if (result.length === LEVELS[level].total) break;
+    }
+  }
+  return result;
+}
+
+function allExplanation(animal, question, level) {
+  if (question.trait === "group") return animal.name + "は " + withRuby(GROUPS[groupOf(animal, level)]) + "。";
+  if (question.trait === "legs") return animal.name + "の <ruby>大人<rt>おとな</rt></ruby>の <ruby>足<rt>あし</rt></ruby>は " + legCount(animal.legs) + "。";
+  return animal.name + "は " + (animal.birth === "egg" ? "たまごから <ruby>生<rt>う</rt></ruby>まれる。" : "<ruby>赤<rt>あか</rt></ruby>ちゃんで <ruby>生<rt>う</rt></ruby>まれる。");
 }
 
 // 問われた分類・特徴への答え。noteとは別に、選択した問題から作る。
@@ -361,6 +501,7 @@ function playCorrect() {
 let mode, level, questions, questionIndex, score;
 let phase = "home";
 let lastAlbumCard;
+let allSelected = new Set();
 const NOT = '<span class="neg">じゃない</span>';
 const BIRTH_LABEL = { egg:"たまごから <ruby>生<rt>う</rt></ruby>まれる", baby:"おなかから <ruby>赤<rt>あか</rt></ruby>ちゃんで <ruby>生<rt>う</rt></ruby>まれる" };
 
@@ -421,6 +562,11 @@ function start(selectedLevel) {
 }
 
 function questionText(question) {
+  if (mode === "all") {
+    if (question.trait === "group") return withRuby(GROUPS[question.value]) + "を ぜんぶ えらぼう";
+    if (question.trait === "legs") return "<ruby>大人<rt>おとな</rt></ruby>の <ruby>足<rt>あし</rt></ruby>が " + legCount(question.value) + "の いきものを ぜんぶ えらぼう";
+    return (question.value === "egg" ? "たまごから" : "<ruby>赤<rt>あか</rt></ruby>ちゃんで") + " <ruby>生<rt>う</rt></ruby>まれる いきものを ぜんぶ えらぼう";
+  }
   if (mode === "group") return "どの なかま？";
   if (mode === "odd") {
     const name = question.reference === "mammal" ? "けもの" : GROUPS[question.reference];
@@ -436,6 +582,11 @@ function questionText(question) {
 function renderQuestion() {
   const question = questions[questionIndex];
   phase = "answer";
+  allSelected = new Set();
+  $("checkAll").hidden = mode !== "all";
+  $("checkAll").disabled = true;
+  $("answers").classList.toggle("all-answers", mode === "all");
+  $("feedback").classList.toggle("all-feedback", mode === "all");
   $("questionCount").textContent = (questionIndex + 1) + " / " + questions.length + " もん";
   $("prompt").innerHTML = questionText(question);
   $("subject").hidden = mode !== "group";
@@ -450,10 +601,57 @@ function renderQuestion() {
     const isGroup = typeof option === "string";
     button.dataset.answer = isGroup ? option : option.id;
     button.innerHTML = '<span class="answer-label">' + (isGroup ? keepWords(withRuby(GROUPS[option])) : animalTile(option)) + '</span>';
-    button.addEventListener("click", () => answer(button.dataset.answer));
+    if (mode === "all") button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => mode === "all" ? toggleAll(button) : answer(button.dataset.answer));
     return button;
   }));
   $("prompt").focus();
+}
+
+function toggleAll(button) {
+  if (phase !== "answer") return;
+  const id = button.dataset.answer;
+  if (allSelected.has(id)) allSelected.delete(id);
+  else allSelected.add(id);
+  button.setAttribute("aria-pressed", String(allSelected.has(id)));
+  $("checkAll").disabled = allSelected.size === 0;
+}
+
+function checkAll() {
+  if (mode !== "all" || phase !== "answer" || !allSelected.size) return;
+  phase = "review";
+  const q = questions[questionIndex];
+  const correct = allSelected.size === q.answers.length && q.answers.every(id => allSelected.has(id));
+  if (correct) {
+    score++;
+    const record = data();
+    record.blocks++;
+    for (const id of q.answers) record.ikimono.stamps[id] = true;
+    save(record); showTotal(record.blocks); playCorrect();
+  }
+  const notes = [];
+  for (const button of $("answers").children) {
+    const id = button.dataset.answer, yes = q.answers.includes(id), picked = allSelected.has(id);
+    button.setAttribute("aria-disabled", "true");
+    if (yes || picked) {
+      button.classList.add(yes ? "correct" : "incorrect");
+      const mark = document.createElement("span");
+      mark.className = "status-mark";
+      mark.textContent = yes ? "○" : "×";
+      button.append(mark);
+    }
+    if (yes !== picked) {
+      const label = picked ? "× えらびすぎ：" : "○ えらびわすれ：";
+      button.setAttribute("aria-label", label + q.options.find(a => a.id === id).name);
+      notes.push('<span class="explanation">' + label + allExplanation(q.options.find(a => a.id === id), q, level) + '</span>');
+    }
+  }
+  $("checkAll").hidden = true;
+  $("verdict").textContent = correct ? "○ ぜんぶ せいかい！" : "おしい！ ○が ついた いきものが せいかい。";
+  $("note").innerHTML = notes.length ? notes.join("") : "ぜんぶ ちょうど えらべたね！";
+  $("feedback").hidden = false;
+  $("next").hidden = false;
+  $("verdict").focus();
 }
 
 function answer(selected) {
@@ -544,7 +742,7 @@ function openDetail(animal) {
   const birth = BIRTH_LABEL[animal.birth] ?? "—";
   $("detailBody").innerHTML = '<dl><dt>なかま</dt><dd>' + withRuby(GROUPS[animal.group]) +
     '</dd><dt><ruby>足<rt>あし</rt></ruby></dt><dd>' + legs + '</dd><dt><ruby>生<rt>う</rt></ruby>まれ<ruby>方<rt>かた</rt></ruby></dt><dd>' + birth +
-    '</dd></dl><p>' + withRuby(animal.note) + '</p>';
+    '</dd></dl><p>' + keepWords(withRuby(animal.note)) + '</p>';
   switchView("detail");
 }
 
@@ -552,6 +750,7 @@ document.querySelectorAll("[data-mode]").forEach(button => button.addEventListen
 document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", home));
 $("quitQuiz").addEventListener("click", () => difficulty(mode));
 $("next").addEventListener("click", next);
+$("checkAll").addEventListener("click", checkAll);
 $("again").addEventListener("click", () => start(level));
 $("openAlbum").addEventListener("click", openAlbum);
 $("backAlbum").addEventListener("click", () => {
