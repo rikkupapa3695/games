@@ -266,9 +266,6 @@
         overflow: hidden;
         position: relative;
       }
-      /* T35: 世界の南北を残し、余った横幅は海にする。 */
-      #quiz .mapWrap { display: flex; justify-content: center; }
-      #quiz .mapWrap > #worldMap { flex: none; width: auto; height: 100%; max-width: 100%; aspect-ratio: 360 / 172; }
       /* T10② 小さい世界地図：いま見ている範囲を赤い四角で示す。タップでそこへ移動 */
       #miniMap {
         position: absolute;
@@ -644,6 +641,32 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
 
 /* T34 このアプリ */
 @media(min-width:1000px) and (min-height:640px){#home .modes{grid-template-columns:repeat(3,minmax(0,1fr))}.modes .btn{min-height:100px}#home>.panel{padding:12px}#quiz.mapMode,#compareQuiz,#battleQuiz,#densityQuiz,#latlonQuiz{height:calc(100dvh - 84px);min-height:0}#latlonAside{width:280px}.choice{min-height:100px}#collection .btn{font-size:1rem}#card{font-size:1rem}}
+
+/* T38 次へボタン */
+:is(#next,#explainNext,#detailNext,#battleNext,#latlonNext,#densityNext,#compareNext,.next){min-height:56px!important;min-width:120px;background:#7ed957!important;color:#0b1a10!important;margin-inline:auto;white-space:nowrap}
+:is(#feedback,#battleActions,#densityActions,#compareActions):has(>button:not(.hidden):not([hidden])){display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+:is(#feedback,#battleActions,#densityActions,#compareActions)>:is(p,span){flex-basis:100%;text-align:center}
+:is(#feedback,#battleActions,#densityActions,#compareActions)>button{margin-inline:0}
+#explain:not(.hidden)>#next{display:block}
+
+@media(min-width:1000px) and (min-height:640px){#latlonQuiz[data-kind] #latlonWork{flex-direction:row}#latlonQuiz[data-kind] #latlonAside{width:340px}#latlonQuiz[data-kind] #latlonMapWrap{min-height:260px}#latlonReview{font-size:.8rem;line-height:1.45}#latlonSource{display:none}}
+
+/* T38 操作ボタンの並び */
+:is(#next,#explainNext,#detailNext,#battleNext,#latlonNext,#densityNext,#compareNext,.next,.nextbtn){display:block;justify-self:center;flex-shrink:0;min-height:56px!important;min-width:120px;background:#7ed957!important;color:#0b1a10!important;margin-inline:auto}
+:is(#check,#latlonHelp){min-width:44px!important;min-height:44px!important;flex-shrink:0}
+:where(.actions,.row,.feedback):has(> #next){justify-content:center}
+
+.llActions{flex-wrap:wrap;justify-content:center}.llActions>span{flex-basis:100%;text-align:center}.llActions>button{margin-inline:auto!important}
+#feedback>strong{flex-basis:100%;text-align:center}
+#feedback:has(>#replay)>button{margin-inline:0}
+
+/* T38 解説の図に必要な高さを残す */
+#compareActions,#battleActions,#densityActions{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+#compareActions>span,#battleActions>span,#densityActions>span{grid-column:1;grid-row:1;text-align:right;min-width:0}
+#compareActions>button,#battleActions>button,#densityActions>button{grid-column:2;grid-row:1}
+@media(min-width:1000px) and (min-height:640px){#latlonQuiz[data-kind] #latlonAside .llNamedPins{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){#compareActions,#battleActions,#densityActions{grid-template-columns:1fr}#compareActions>span,#battleActions>span,#densityActions>span{grid-column:1;text-align:center}#compareActions>button,#battleActions>button,#densityActions>button{grid-column:1;grid-row:2;justify-self:center}}
+
 </style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23e8a33d%22%2F%3E%3Cpath%20d%3D%22M0%200h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M8%208h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%234aa3df%22%2F%3E%3Cpath%20d%3D%22M8%200h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M16%208h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%235cb85c%22%2F%3E%3Cpath%20d%3D%22M0%208h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M8%2016h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%23a66bd3%22%2F%3E%3Cpath%20d%3D%22M8%208h8v1h-7v7h-1z%22%20fill%3D%22%23fff%22%20opacity%3D%22.4%22%2F%3E%3Cpath%20d%3D%22M16%2016h-8v-1h7v-7h1z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%225%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%226%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%229%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%238a7a5a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2210%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%23fff6dc%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%221.02%22%20height%3D%221.02%22%20fill%3D%22%230b1a10%22%2F%3E%3C%2Fsvg%3E">
   </head>
   <body>
@@ -696,14 +719,14 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
           10もんずつ、チャレンジは えらんだ ちいきの くに ぜんぶ。<br />
           こっきと ちずは Wi-Fiに つないで あそんでね。
         </p>
-      </section>
+      <p class="llSource" id="latlonHomeSource">mledoze/countries latlng</p></section>
 <!-- T2b HTML START -->
-<section id="battleQuiz" class="hidden"><div class="qhead"><span id="battleNumber"></span><span id="battleScore"></span><button class="btn" data-home>やめる</button></div><div id="battleCards"><div id="battleMine" class="battleCard blk"></div><div id="battleOpponent" class="battleCard blk"></div></div><div id="battleReview" class="hidden"></div><div id="battleActions" role="status" aria-live="polite"><span id="battleFeedback"></span><button id="battleNext" class="btn hidden">つぎへ →</button></div><p class="battleSource">World Bank 2023 ／ みつどは1km²あたり ／ ・これから／○かち・×まけ・△ひきわけ</p></section>
+<section id="battleQuiz" class="hidden"><div class="qhead"><span id="battleNumber"></span><span id="battleScore"></span><button class="btn" data-home>やめる</button></div><div id="battleCards"><div id="battleMine" class="battleCard blk"></div><div id="battleOpponent" class="battleCard blk"></div></div><div id="battleReview" class="hidden"></div><div id="battleActions" role="status" aria-live="polite"><span id="battleFeedback"></span><button id="battleNext" class="btn hidden">つぎへ ▶</button></div><p class="battleSource">World Bank 2023 ／ みつどは1km²あたり ／ ・これから／○かち・×まけ・△ひきわけ</p></section>
 <section id="battleResult" class="hidden"><div class="panel result blk"><h2>カードバトルの けっか</h2><div id="battleResultScore" class="big"></div><p id="battleResultDetail"></p></div><div class="row tools"><button id="battleAgain" class="btn">もういちど</button><button class="btn" data-home>ホームへ</button></div></section>
 <!-- T2b HTML END -->
 <!-- T3 HTML START -->
 <section id="latlonIntro" class="hidden"><div class="panel blk"><h2>🧭 いど・けいどって なに？</h2><div class="llIntroText"><p>いど＝<ruby>赤道<rt>せきどう</rt></ruby>から <ruby>北<rt>きた</rt></ruby>か <ruby>南<rt>みなみ</rt></ruby>へ なんど</p><p>けいど＝イギリスの グリニッジから <ruby>東<rt>ひがし</rt></ruby>か <ruby>西<rt>にし</rt></ruby>へ なんど</p></div><svg id="latlonIntroMap" class="llMap" role="img" aria-label="あかいせんは せきどう、あおいせんは けいど0ど。ほしは にほん"></svg><p class="llIntroText">★<ruby>日本<rt>にほん</rt></ruby>は やく <ruby>北緯<rt>ほくい</rt></ruby>36<ruby>度<rt>ど</rt></ruby>・<ruby>東経<rt>とうけい</rt></ruby>138<ruby>度<rt>ど</rt></ruby>。<br>いども けいども、ちずの <ruby>線<rt>せん</rt></ruby>を <ruby>数<rt>かぞ</rt></ruby>えて みよう。</p><button class="btn" id="latlonIntroClose">わかった！ つづける</button></div></section>
-<section id="latlonQuiz" class="hidden"><div class="qhead"><span id="latlonNumber"></span><span id="latlonScore"></span><button class="btn" id="latlonHelp" aria-label="いど・けいどの せつめい">？</button><button class="btn" data-home>やめる</button></div><div id="latlonHeading"><h2 class="panel blk" id="latlonPrompt"></h2><div id="latlonIdentity"></div></div><div id="latlonWork"><div id="latlonMapWrap"><svg id="latlonMap" class="llMap" aria-label="いど・けいどの ちず"></svg></div><div id="latlonAside"><div id="latlonChoices" class="llChoices"></div><div id="latlonReview" class="hidden"></div><div class="llActions" role="status" aria-live="polite"><span id="latlonFeedback"></span><button class="btn hidden" id="latlonNext">つぎへ →</button></div></div></div><p id="latlonSource" class="llSource"></p></section>
+<section id="latlonQuiz" class="hidden"><div class="qhead"><span id="latlonNumber"></span><span id="latlonScore"></span><button class="btn" id="latlonHelp" aria-label="いど・けいどの せつめい">？</button><button class="btn" data-home>やめる</button></div><div id="latlonHeading"><h2 class="panel blk" id="latlonPrompt"></h2><div id="latlonIdentity"></div></div><div id="latlonWork"><div id="latlonMapWrap"><svg id="latlonMap" class="llMap" aria-label="いど・けいどの ちず"></svg></div><div id="latlonAside"><div id="latlonChoices" class="llChoices"></div><div id="latlonReview" class="hidden"></div><div class="llActions" role="status" aria-live="polite"><span id="latlonFeedback"></span><button class="btn hidden" id="latlonNext">つぎへ ▶</button></div></div></div><p id="latlonSource" class="llSource"></p></section>
 <section id="latlonResult" class="hidden"><div class="panel result blk"><h2>いど・けいどの けっか</h2><div class="big" id="latlonResultScore"></div><p id="latlonResultDetail"></p></div><div class="row tools"><button class="btn" id="latlonAgain">もういちど</button><button class="btn" data-home>ホームへ</button></div></section>
 <!-- T3 HTML END -->
 <!-- T2c HTML START -->
@@ -712,7 +735,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
   <h2 class="panel blk" id="densityPrompt"></h2>
   <div id="densityWork"><div id="densityCards"></div><div class="panel hidden" id="densityEntry"><span>きみの こたえ</span><output id="densityInput">□</output><div id="densityPad"></div></div><button class="btn hidden" id="densityHintBtn">💡 ヒント</button><div class="hidden" id="densityHint"></div></div>
   <div id="densityChoices"></div><div class="hidden" id="densityReview"></div>
-  <div id="densityActions" role="status" aria-live="polite"><span id="densityFeedback"></span><button class="btn hidden" id="densityNext">つぎへ →</button></div><p class="densitySource">World Bank 2023</p>
+  <div id="densityActions" role="status" aria-live="polite"><span id="densityFeedback"></span><button class="btn hidden" id="densityNext">つぎへ ▶</button></div><p class="densitySource">World Bank 2023</p>
 </section>
 <section id="densityResult" class="hidden"><div class="panel result blk"><h2>ぎゅうぎゅうの けっか</h2><div class="big" id="densityResultScore"></div><p id="densityResultDetail"></p></div><div class="row tools"><button class="btn" id="densityAgain">もういちど</button><button class="btn" data-home>ホームへ</button></div></section>
 <!-- T2c HTML END -->
@@ -724,7 +747,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         <div class="qhead"><span id="compareNumber"></span><span id="compareScore"></span><button class="btn" data-home>やめる</button></div>
         <h2 id="comparePrompt" class="panel blk"></h2><div id="compareChoices"></div>
         <div id="compareGraph" class="hidden" aria-label="4かこくの すうじを くらべる ぼうグラフ"></div>
-        <div id="compareActions" role="status" aria-live="polite"><span id="compareFeedback"></span><button id="compareNext" class="btn hidden">つぎへ →</button></div>
+        <div id="compareActions" role="status" aria-live="polite"><span id="compareFeedback"></span><button id="compareNext" class="btn hidden">つぎへ ▶</button></div>
         <p id="compareSource">World Bank 2023</p>
       </section>
       <section id="compareResult" class="hidden">
@@ -1418,6 +1441,10 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
       // SVGの実比率に合わせて範囲を広げ、clipの外に海だけの帯ができないようにする。
       // 中心を保って範囲をSVGの実際の縦横比へ合わせる。
 
+      // T36: 横長の枠でもT35の拡大率と同じ基準で判断する。
+      function baseWidth(v) {
+        return Math.min(v[2], v[3] * 360 / 172);
+      }
       function fitView(v) {
         let [x, y, w, h] = v;
         const ratio = $("worldMap").clientWidth / $("worldMap").clientHeight || 2;
@@ -1425,8 +1452,9 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
           cy = y + h / 2;
         if (w / h < ratio) w = h * ratio;
         else h = w / ratio;
-        const scale = Math.min(1, 360 / w, 180 / h);
-        w = Math.max(4, w * scale);
+        const maxWidth = Math.max(360, 172 * ratio);
+        const scale = Math.min(1, maxWidth / w, 180 / h);
+        w = Math.max(4 * Math.max(1, ratio / (360 / 172)), w * scale);
         h = w / ratio;
         x = cx - w / 2;
         y = cy - h / 2;
@@ -1443,7 +1471,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         $("worldMap").setAttribute("viewBox", view.join(" "));
         const frame = $("worldMap").querySelector("[data-frame]");
         if (frame)
-          Object.entries({ x, y, width, height }).forEach(([k, v]) => frame.setAttribute(k, v));
+          Object.entries({ x: x + Math.max(0, width - 360) / 2, y, width: Math.min(360, width), height }).forEach(([k, v]) => frame.setAttribute(k, v));
         if (!moving) syncPins();
         syncMini();
       }
@@ -1471,7 +1499,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         const mini = $("miniMap");
         if (!mini.dataset.drawn) return;
         const [x, y, w, h] = view;
-        mini.classList.toggle("hidden", w > 150);
+        mini.classList.toggle("hidden", baseWidth(view) > 150 || w >= 360);
         const left = WORLD_VIEW[0],
           nx = ((((x - left) % 360) + 360) % 360) + left;   // 小さい地図の はんい（西経25°〜）に そろえる
         const rects = mini.querySelectorAll(".miniFrame");
@@ -1493,7 +1521,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         const svg = $("worldMap"),
           pins = svg.querySelector(".mapPins");
         if (!pins) return;
-        pins.classList.toggle("hidden", view[2] > 60);
+        pins.classList.toggle("hidden", baseWidth(view) > 60);
         const scale = Math.abs(svg.getScreenCTM()?.a || 1);
         pins.querySelectorAll(".pinHit").forEach((p) => p.setAttribute("r", 22 / scale));
         pins.querySelectorAll(".pinDot").forEach((p) => p.setAttribute("r", 5 / scale));
@@ -1504,7 +1532,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         cancelAnimationFrame(animationId);
         mapAnimating = false;
         const target = fitView(initialView || regionViews[region]);
-        mapStage = target[2] <= 40 ? "answer" : "locate";
+        mapStage = baseWidth(target) <= 40 ? "answer" : "locate";
         animateView(target, duration);
       }
       // 現在のタップ段階を子ども向けに案内する。
@@ -1512,7 +1540,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
       function updateMapGuide() {
         if (locked) return;
         $("feedback").textContent =
-          mapStage === "locate" && view[2] > 30
+          mapStage === "locate" && baseWidth(view) > 30
             ? "だいたいの ばしょを タップして おおきくしよう（うみでも OK）"
           : "こんどは くにの かたちか ●ピンを タップして こたえよう。";
       }
@@ -1562,9 +1590,9 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
 
       function mapTap(x, y, c) {
         if (locked || mapAnimating) return;
-        if ((mapStage === "locate" && view[2] > 30) || (!c && view[2] > 12)) {
+        if ((mapStage === "locate" && baseWidth(view) > 30) || (!c && baseWidth(view) > 12)) {
           mapStage = "answer";
-          animateView(countryFocusView(c, x, y, 30, view[2]));
+          animateView(countryFocusView(c, x, y, 30, baseWidth(view)));
           return;
         }
         if (c) answer(c);
@@ -1573,7 +1601,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
       // 誤答後に正解の国と小国ピンが見える範囲へ寄せる。
 
       function focusCountry(c) {
-        animateView(countryFocusView(c, c.lon, -c.lat, Math.min(view[2], 35)), 600);
+        animateView(countryFocusView(c, c.lon, -c.lat, Math.min(baseWidth(view), 35)), 600);
       }
       // 外周を連続した経度にほどき、タップしたかたまり（なければ最大のもの）を使う。
       function countryFocusView(c, x, y, minimum, maximum = 360) {
@@ -1604,8 +1632,9 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         const part = parts.filter(p => p.inside).sort((a, b) => b.area - a.area)[0]
           || parts.sort((a, b) => b.area - a.area)[0];
         const ratio = $("worldMap").clientWidth / $("worldMap").clientHeight || 2;
-        const required = part ? Math.max(part.right - part.left, (part.bottom - part.top) * ratio) * 1.2 : 0;
-        const w = Math.min(maximum, Math.max(minimum, required)), h = w / ratio;
+        const referenceRatio = Math.min(ratio, 360 / 172);
+        const required = part ? Math.max(part.right - part.left, (part.bottom - part.top) * referenceRatio) * 1.2 : 0;
+        const w = Math.min(maximum, Math.max(minimum, required)) * Math.max(1, ratio / (360 / 172)), h = w / ratio;
         // 小国と海は従来どおりタップ位置を中心にする。
         const cx = required > minimum ? (part.left + part.right) / 2 : x;
         const cy = required > minimum ? (part.top + part.bottom) / 2 : y;
@@ -1643,7 +1672,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
                 return;
             }
             target = fitView(target);
-            if (target[2] <= 40) mapStage = "answer";
+            if (baseWidth(target) <= 40) mapStage = "answer";
             animateView(target, 300);
           }),
       );
@@ -2357,7 +2386,7 @@ const llR=(a,b)=>ruby(a,b),llDir={north:'⬆️ '+llR('北','きた'),south:'⬇
 function llLatText(v){return v===0?llR('赤道','せきどう')+'（0'+llR('度','ど')+'）':llR(v>0?'北緯':'南緯',v>0?'ほくい':'なんい')+Math.abs(v)+llR('度','ど');}
 function llLonText(v,conceal=false){return v===0?'けいど 0'+llR('度','ど')+(conceal?'':'（イギリスの グリニッジ）'):llR(v>0?'東経':'西経',v>0?'とうけい':'せいけい')+Math.abs(v)+llR('度','ど');}
 function llPairText(p,conceal=false){return '<span class="llWord">やく '+llLatText(p.lat)+'</span> <span class="llWord">'+llLonText(p.lon,conceal)+'</span>';}
-function llSource(){return esc(COUNTRIES_SOURCE.coordinates).replace('国の代表点',llR('国','くに')+'の'+llR('代表点','だいひょうてん'))+'<br>ばしょは '+llR('国','くに')+'の まんなか あたり。'+llR('国旗王','こっきんぐ')+'の カードと '+llR('少','すこ')+'し ちがうことが あるよ'+(latlonGeoFailed?'（ちずなしでも あそべるよ）':'');}
+function llSource(){return 'ばしょは '+llR('国','くに')+'の まんなか あたり。'+llR('国旗王','こっきんぐ')+'の カードと '+llR('少','すこ')+'し ちがうことが あるよ'+(latlonGeoFailed?'（ちずなしでも あそべるよ）':'');}
 function llLoadGeo(){const epoch=latlonEpoch;loadGeo().then(()=>{if(epoch!==latlonEpoch||latlonPhase==='idle')return;latlonGeoFailed=false;llRenderMap();}).catch(()=>{if(epoch!==latlonEpoch||latlonPhase==='idle')return;latlonGeoFailed=true;$('latlonSource').innerHTML=llSource();});}
 function startLatlon(){
   home();latlonEpoch++;latlonRegion=region;latlonLevel=level;latlonQs=makeLatlonRound(region,level);latlonIndex=latlonScore=latlonEarned=0;latlonGeoFailed=false;
