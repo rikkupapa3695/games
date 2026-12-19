@@ -555,6 +555,10 @@
       #compareQuiz.answered .compareChoice{font-size:.8rem;gap:2px}
       #compareQuiz.answered .compareChoice img{width:120px;height:40px}
       #compareGraph{background:var(--panel);color:var(--ink);border:3px solid var(--ink);padding:6px 10px;flex:1;min-height:0;display:grid;grid-template-rows:repeat(4,1fr);gap:3px}
+      .cardNum,.cardUnit{white-space:nowrap}.cardUnit{font-size:.82em;margin:0 1px;font-weight:inherit;color:inherit}.cardNum{display:inline-block}#cardBody dt{word-break:keep-all}@media(max-width:600px){#cardBody h2{font-size:1.15rem;min-width:0;overflow-wrap:anywhere}}.cardPlace{display:block;font-size:.9rem;overflow-wrap:anywhere}.btn .cardUnit{display:inline;font-size:.82em}
+      .cardNum rt,.cardUnit rt{font-size:max(8px,.5em)}
+      @media(max-width:600px){#battleReview .battleOther td{padding:3px 1px;font-size:11px;letter-spacing:-.02em}#battleReview .battleOther th:first-child{width:21%}#battleReview .battleOther th:last-child{width:11%}.battleOther td .cardUnit{display:inline-block}}
+      @media(max-width:380px){#battleReview .battleOther td{letter-spacing:-.05em}#battleReview .battleOther td .cardNum .cardUnit{margin:0}#battleReview .battleOther th:first-child{width:18%}#battleReview .battleOther th:last-child{width:10%}}
       .compareBarRow{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:center;min-height:0}
       .compareBarRow img{width:34px;height:24px;object-fit:contain}
       .compareBarLabel{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;line-height:1.3}
@@ -571,7 +575,7 @@
       /* 白い国旗（キプロス・日本など）が白い背景にとけないよう、ふちどり。画像の外わく(box)ではなく国旗の絵そのものに付けるため drop-shadow を使う（2026-11-29 父の依頼・Claude） */
       img[src*="flagcdn.com"]{filter:drop-shadow(0 0 .6px #6f6f6f) drop-shadow(0 0 .6px #6f6f6f) drop-shadow(0 1px 2px rgba(0,0,0,.25))}
 /* T2b CSS START */
-#battleQuiz{height:calc(100dvh - 84px);min-height:500px;display:flex;flex-direction:column;gap:6px}#battleCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}.battleCard{background:var(--panel);color:var(--ink);border:4px solid var(--ink);padding:8px;min-width:0;display:flex;flex-direction:column;justify-content:center}.battleIdentity{display:flex;align-items:center;justify-content:center;gap:8px;min-height:85px}.battleIdentity img{width:140px;height:80px;object-fit:contain;flex-shrink:0}.battleIdentity strong{font-size:1rem;overflow-wrap:anywhere}.battleMetrics{display:grid;gap:7px}.battleMetric{min-height:48px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:5px 8px;font-size:.9rem}.battleMetric small{grid-column:1/-1;color:#815200;line-height:1}.battleMetric strong{white-space:nowrap}.battleMetric:disabled{opacity:1}.selected{background:#ffdc69!important}.battleBack{height:100%;min-height:160px;background:repeating-conic-gradient(#8d6340 0 25%,#b98954 0 50%) 0 0/44px 44px;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-shadow:2px 2px #000}.battleBack>span{font-size:4rem}.revealing #battleOpponent{animation:cardFlip .5s ease}#battleReview{display:grid;grid-template-columns:.9fr 1.4fr;gap:8px;background:var(--panel);color:var(--ink);padding:7px;border:3px solid var(--ink)}.battleGraph>.compareBarRow{margin:9px 0}.battleOther table{width:100%;border-collapse:collapse;font-size:.78rem}.battleOther th,.battleOther td{border:1px solid #6a7757;padding:3px;text-align:center}.battleOther th{font-weight:normal}.battleOther td{white-space:nowrap}.battleOther b,.battleGraph>b{font-size:.85rem}#battleActions{display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px}#battleQuiz.answered #battleCards{flex:none;height:105px}#battleQuiz.answered .battleMetrics{display:none}#battleQuiz.answered .battleIdentity{min-height:0;height:100%}#battleQuiz.answered .battleIdentity img{height:66px;width:120px}#battleQuiz.answered #battleReview{flex:1;min-height:0}.battleSource{margin:0;text-align:center;font-size:.7rem}@keyframes cardFlip{50%{transform:rotateY(90deg)}}@media(prefers-reduced-motion:reduce){.revealing #battleOpponent{animation:none}}@media(max-width:600px){#battleQuiz{height:auto;min-height:0}#battleCards{gap:6px;flex:none}.battleCard{padding:5px}.battleIdentity{flex-direction:column;gap:2px;min-height:130px}.battleIdentity img{width:120px;height:75px}.battleIdentity strong{font-size:.85rem}.battleMetric{font-size:.8rem;grid-template-columns:1fr;gap:4px;min-height:73px;padding:5px}.battleMetric strong{white-space:normal}.battleMetric small{font-size:.7rem}#battleQuiz.answered #battleCards{height:147px}#battleQuiz.answered .battleIdentity img{width:120px;height:65px}#battleReview{grid-template-columns:1fr}.battleOther table{font-size:.73rem}.battleOther td,.battleOther th{padding:4px 2px;white-space:normal}#battleActions{flex-wrap:wrap}.battleGraph .compareBarLabel{flex-wrap:wrap}}
+#battleQuiz{height:calc(100dvh - 84px);min-height:500px;display:flex;flex-direction:column;gap:6px}#battleCards{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}.battleCard{background:var(--panel);color:var(--ink);border:4px solid var(--ink);padding:8px;min-width:0;display:flex;flex-direction:column;justify-content:center}.battleIdentity{display:flex;align-items:center;justify-content:center;gap:8px;min-height:85px}.battleIdentity img{width:140px;height:80px;object-fit:contain;flex-shrink:0}.battleIdentity strong{font-size:1rem;overflow-wrap:anywhere}.battleMetrics{display:grid;gap:7px}.battleMetric{min-height:48px;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:5px 8px;font-size:.9rem}.battleMetric>small{grid-column:1/-1;color:#815200;line-height:1}.battleMetric strong{white-space:nowrap}.battleMetric:disabled{opacity:1}.selected{background:#ffdc69!important}.battleBack{height:100%;min-height:160px;background:repeating-conic-gradient(#8d6340 0 25%,#b98954 0 50%) 0 0/44px 44px;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;text-shadow:2px 2px #000}.battleBack>span{font-size:4rem}.revealing #battleOpponent{animation:cardFlip .5s ease}#battleReview{display:grid;grid-template-columns:.9fr 1.4fr;gap:8px;background:var(--panel);color:var(--ink);padding:7px;border:3px solid var(--ink)}.battleGraph>.compareBarRow{margin:9px 0}.battleOther table{width:100%;border-collapse:collapse;font-size:.78rem}.battleOther th,.battleOther td{border:1px solid #6a7757;padding:3px;text-align:center}.battleOther th{font-weight:normal}.battleOther td{white-space:nowrap}.battleOther b,.battleGraph>b{font-size:.85rem}#battleActions{display:flex;align-items:center;justify-content:center;gap:12px;min-height:46px}#battleQuiz.answered #battleCards{flex:none;height:105px}#battleQuiz.answered .battleMetrics{display:none}#battleQuiz.answered .battleIdentity{min-height:0;height:100%}#battleQuiz.answered .battleIdentity img{height:66px;width:120px}#battleQuiz.answered #battleReview{flex:1;min-height:0}.battleSource{margin:0;text-align:center;font-size:.7rem}@keyframes cardFlip{50%{transform:rotateY(90deg)}}@media(prefers-reduced-motion:reduce){.revealing #battleOpponent{animation:none}}@media(max-width:600px){#battleQuiz{height:auto;min-height:0}#battleCards{gap:6px;flex:none}.battleCard{padding:5px}.battleIdentity{flex-direction:column;gap:2px;min-height:130px}.battleIdentity img{width:120px;height:75px}.battleIdentity strong{font-size:.85rem}.battleMetric{font-size:.8rem;grid-template-columns:1fr;gap:4px;min-height:73px;padding:5px}.battleMetric strong{white-space:normal}.battleMetric>small{font-size:.7rem}#battleQuiz.answered #battleCards{height:147px}#battleQuiz.answered .battleIdentity img{width:120px;height:65px}#battleReview{grid-template-columns:1fr}.battleOther table{font-size:.73rem}.battleOther td,.battleOther th{padding:4px 2px;white-space:normal}#battleActions{flex-wrap:wrap}.battleGraph .compareBarLabel{flex-wrap:wrap}}
 .battleOther{min-width:0}.battleOther table{table-layout:fixed}.battleOther th:first-child{width:25%}.battleOther th:last-child{width:13%}.battleOther td{white-space:normal;overflow-wrap:anywhere}.battleGraph .compareBarLabel strong{min-width:0;overflow-wrap:anywhere}
 .battleGraph .compareBarLabel>span{white-space:nowrap;flex-shrink:0}#battleQuiz .qhead>.btn{white-space:nowrap;flex-shrink:0}
 /* T2b CSS END */
@@ -590,6 +594,8 @@
 #densityQuiz.cMode:not(.answered) #densityWork{display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:1fr auto auto}
 #densityQuiz.cMode:not(.answered) #densityCards{grid-column:1;grid-row:1}#densityQuiz.cMode:not(.answered) #densityEntry{grid-column:2;grid-row:1/4}#densityQuiz.cMode:not(.answered) #densityHintBtn{grid-column:1}#densityQuiz.cMode:not(.answered) #densityHint{grid-column:1}
 #densityHintBtn{min-height:44px;align-self:center;font-size:.95rem;padding:5px 12px}#densityHint{background:var(--panel);color:var(--ink);border:3px solid var(--ink);padding:6px 10px;font-size:.88rem;line-height:1.5;flex-shrink:0}#densityHint s{color:#a62929}
+/* T42: ヒントを開いても、国旗と数字がカードからはみ出さない。 */
+@media(min-width:601px){#densityQuiz.hintOpen:not(.cMode) #densityWork{flex:none}#densityQuiz.hintOpen:not(.cMode) #densityCards{flex:none;height:82px}#densityQuiz.hintOpen:not(.cMode) .densityCountry{height:82px;padding:2px 8px}#densityQuiz.hintOpen:not(.cMode) .densityIdentity{min-height:0}#densityQuiz.hintOpen:not(.cMode) .densityIdentity img{height:62px}#densityQuiz.hintOpen #densityPrompt{flex-shrink:0}#densityQuiz.hintOpen:not(.cMode) #densityHint{line-height:1.4;padding:4px 10px}#densityQuiz.hintOpen.cMode .densityIdentity{min-height:0}#densityQuiz.hintOpen.cMode .densityIdentity img{height:72px}}
 #densityReview{display:flex;justify-content:center;align-items:center;gap:8px;background:var(--panel);color:var(--ink);border:3px solid var(--ink);padding:6px;flex:1;min-height:0}.densityFigure{flex:1;min-width:0;text-align:center}.densityFigure svg{width:110px;height:105px;display:block;margin:auto;background:transparent}.densityFormula{font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}.densityLegend{font-size:.78rem;line-height:1.4}.densityJapan{font-size:.85rem;line-height:1.5;margin-top:4px}
 #densityQuiz.answered #densityWork{flex:none}#densityQuiz.answered #densityCards{flex:none;height:80px}#densityQuiz.answered .densityIdentity{min-height:0;height:100%;font-size:.85rem}#densityQuiz.answered .densityIdentity img{width:120px;height:54px}#densityQuiz.answered .densityStats{display:none}#densityQuiz.answered #densityChoices{grid-template-columns:repeat(4,minmax(0,1fr))}#densityQuiz.answered #densityChoices .btn{padding:4px;font-size:.85rem;opacity:1}
 #densityReview .densityKeep{display:inline-block;white-space:nowrap;overflow-wrap:normal}
@@ -813,6 +819,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
       </dialog>
     </main>
     <script src="countries.js"></script>
+    <script src="country-more.js"></script>
     <script>
       "use strict";
       const $ = (id) => document.getElementById(id),
@@ -1724,35 +1731,20 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
         return e;
       }
 
-      // 数字は有効な値だけ丸める。小国を0と表示せず、小数も残す。
-      // 大きい数をおく・まん・千にまとめて表示する。
+      // 計算しやすいように丸めた数を、億・万で区切って表示する（ぎゅうぎゅう用）。
 
       function numberWords(n) {
         if (n === null || !Number.isFinite(n)) return "データなし";
-        if (n < 1000) return n.toLocaleString("ja-JP", { maximumFractionDigits: 2 });
+        if (n < 1000) return cardNumber(Number(n.toFixed(2)));
         const unit = n >= 1e12 ? 1e8 : n >= 1e8 ? 1e4 : n >= 1e4 ? 100 : 1;
-        let rest = Math.round(n / unit) * unit,
-          out = "";
-        for (const [v, label] of [
-          [1e12, "ちょう"],
-          [1e8, "おく"],
-          [1e4, "まん"],
-          [1000, "千"],
-        ]) {
-          const k = Math.floor(rest / v);
-          if (k) {
-            out += k + label;
-            rest -= k * v;
-          }
-        }
-        return out + (rest || "");
+        return cardNumber(Math.round(n / unit) * unit);
       }
-      // 欠測を明示し、千のふりがなを一度だけ付ける。
+      // 欠測を明示する。
 
       function quantity(n, unit) {
         return n === null
           ? "データなし"
-          : numberWords(n).replace(/千/g, ruby("千", "せん")) + " " + unit;
+          : numberWords(n) + " " + unit;
       }
       // ===== 国ずかん：3モードのスタンプ =====
       // 各国の3種類のスタンプをずかんへ表示する。
@@ -1797,28 +1789,20 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
 
       async function openCard(c) {
         const ticket = ++cardTicket;
-        const density =
-          c.population === null || c.area === null
-            ? "データなし"
-            : "1km² あたり " +
-              (c.population / c.area).toLocaleString("ja-JP", {
-                maximumFractionDigits: c.population / c.area < 10 ? 1 : 0,
-              }) +
-              " " +
-              ruby("人", "にん");
         $("cardBody").innerHTML = `
   <div class="cardTitle">${flag(c)}<h2>${countryName(c)}</h2></div>
   <dl>
     <dt>しゅと</dt><dd>${cap(c)}</dd>
     <dt><ruby>人口<rt>じんこう</rt></ruby></dt>
-    <dd>${quantity(c.population, "人").replace(/人/g, ruby("人", "にん"))}</dd>
-    <dt><ruby>面積<rt>めんせき</rt></ruby></dt><dd>${quantity(c.area, "km²")}${c.iso3 === "CAN" ? '<small class="muted" data-area-note style="display:block">めんせきは カナダせいふの しりょう</small>' : ""}</dd>
-    <dt><ruby>人口密度<rt>じんこうみつど</rt></ruby></dt><dd>${density}</dd>
-    <dt>GDP</dt><dd>${quantity(c.gdp, "ドル")}</dd>
+    <dd>${cardQuantity(c.population, "population")}</dd>
+    <dt><ruby>面積<rt>めんせき</rt></ruby></dt><dd>${cardQuantity(c.area, "area")}${c.iso3 === "CAN" ? '<small class="muted" data-area-note style="display:block">めんせきは カナダせいふの しりょう</small>' : ""}</dd>
+    <dt><ruby>人口密度<rt>じんこうみつど</rt></ruby></dt><dd>${cardQuantity(compareValue(c, "density"), "density")}</dd>
+    <dt>GDP</dt><dd>${cardQuantity(c.gdp, "gdp")}</dd>${countryMoreRows(c)}
   </dl>
   ${c.capitalNote ? '<p class="muted">' + esc(c.capitalNote) + "</p>" : ""}
-  <p class="muted">すうじは 2023ねんの データを まるめています。<br>
-    GDPは くにで 1ねんかんに うみだした ものや サービスの ねうちだよ。</p>
+  <p class="muted">すうじは 2023ねんの データです。<br>
+    GDPは くにで 1ねんかんに うみだした ものや サービスの ねうちだよ。<br>
+    ぐんじひは くにを まもる ぐんたいなどに つかう おかね。0の くにも あるよ。</p>
 `;
         $("cardMap")
           .querySelectorAll(".land")
@@ -1827,7 +1811,7 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
           .querySelectorAll(".pin")
           .forEach((p) => p.remove());
         $("cardMapStatus").textContent = "ちずを よみこみちゅう…";
-        $("sources").textContent = Object.entries(COUNTRIES_SOURCE)
+        $("sources").textContent = [...Object.entries(COUNTRIES_SOURCE), ...Object.entries(COUNTRY_MORE_SOURCE)]
           .filter(([k, v]) => typeof v === "string")
           .map(([k, v]) => k + ": " + v)
           .join(" / ");
@@ -1863,15 +1847,47 @@ button:disabled:not(.correct):not(.wrong):not(.ok):not(.ng),button[aria-disabled
 const COMPARE_METRICS = ['population','area','gdp','density'];
 const COMPARE_THEMES = {population:'👥 人口',area:'📐 面積',gdp:'💰 GDP',density:'🏙️ 人口密度',mix:'🎲 ミックス'};
 const compareCache = new Map();
-// 最大3有効数字。小さい値の通常表示は整数（10未満は小数1桁）にする。
+// T41: 国旗王のカードと同じ書き方。億・万で区切り、億・万・小数・単位は小さくする。
+const CARD_UNITS={population:'<ruby>人<rt>にん</rt></ruby>',area:'km²',gdp:'<ruby>百万<rt>ひゃくまん</rt></ruby>ドル',density:'<ruby>人<rt>にん</rt></ruby>/km²'};
+function cardSmall(html){return '<small class="cardUnit">'+html+'</small>';}
+function cardNumber(n,digits=null,comma=false){
+  const text=digits===null?n.toLocaleString('en-US',{maximumFractionDigits:12,useGrouping:false}):n.toFixed(digits);
+  const [whole,decimal]=text.split('.');let rest=Number(whole),out='';
+  if(comma)out=rest.toLocaleString('en-US');
+  else{
+    for(const [v,label] of [[1e8,'<ruby>億<rt>おく</rt></ruby>'],[1e4,'<ruby>万<rt>まん</rt></ruby>']]){const k=Math.floor(rest/v);if(k){out+=k+cardSmall(label);rest-=k*v;}}
+    if(rest||!out)out+=rest;
+  }
+  return '<span class="cardNum">'+out+(decimal?cardSmall('.'+decimal):'')+'</span>';
+}
+// 人口は1人、面積は1km²（10km²未満は小数2けた）、密度は小数2けた、GDPは百万ドルまで。
+function cardValue(n,metric,extra=0){
+  const digits=metric==='density'||metric==='area'&&n<10?2:0;
+  return cardNumber(metric==='gdp'?n/1e6:n,digits+extra,metric==='gdp');
+}
+function cardQuantity(n,metric,extra=0){
+  return n===null||!Number.isFinite(n)?'データなし':cardValue(n,metric,extra)+' '+cardSmall(CARD_UNITS[metric]);
+}
+// T42: 国ずかんだけに出す4項目。ない国は「データなし」。3年以上の漢字が入ることばは ひらがな。
+function countryMoreRows(c){
+  const [life,perCapita,military,high,place]=COUNTRY_MORE[c.iso2],row=(name,n,html)=>`
+    <dt>${name}</dt><dd data-more>${n===null?'データなし':html()}</dd>`;
+  return row('へいきん じゅみょう',life,()=>cardNumber(life,2)+' '+cardSmall('さい'))+
+    row('<ruby>一人<rt>ひとり</rt></ruby>あたりの GDP',perCapita,()=>cardNumber(perCapita,0,true)+' '+cardSmall('ドル'))+
+    row('ぐんじひ',military,()=>cardValue(military,'gdp')+' '+cardSmall(CARD_UNITS.gdp))+
+    row('いちばん <ruby>高<rt>たか</rt></ruby>い ところ',high,()=>cardNumber(high,high<10?1:0,true)+' '+cardSmall('m')+(place?'<span class="cardPlace">'+esc(place).replace(/火山$/,'<ruby>火山<rt>かざん</rt></ruby>').replace(/山$/,'<ruby>山<rt>さん</rt></ruby>')+'</span>':''));
+}
+// ちがう値が同じ字になるときだけ、見分けられるまで小数を足す。
+function cardQuantities(values,metric){
+  return values.map((v,i)=>{let extra=0;while(extra<8&&values.some(x=>x!==v&&cardQuantity(x,metric,extra)===cardQuantity(v,metric,extra)))extra++;return cardQuantity(v,metric,extra);});
+}
+// ぎゅうぎゅう用。最大3有効数字。小さい値の通常表示は整数（10未満は小数1桁）にする。
 function shortQuantity(n,unit='',extra=0){
   if(n===null||!Number.isFinite(n))return 'データなし';
   if(n===0)return '0 '+unit;
   let step=10**(Math.floor(Math.log10(Math.abs(n)))-2-extra);
   step=Math.max(step,n<1000?(extra?10**(-extra):n<10?.1:1):1);
-  let rest=Number((Math.round(n/step)*step).toPrecision(14)),out='';
-  for(const [v,label] of [[1e12,'ちょう'],[1e8,'おく'],[1e4,'まん'],[1e3,'<ruby>千<rt>せん</rt></ruby>']]){const k=Math.floor(rest/v);if(k){out+=k+label;rest=Number((rest-k*v).toPrecision(14));}}
-  return out+(rest?rest.toLocaleString('ja-JP',{maximumFractionDigits:12,useGrouping:false}):'')+' '+unit;
+  return cardNumber(Number((Math.round(n/step)*step).toPrecision(14)))+' '+unit;
 }
 function shortQuantities(values,unit=''){
   let labels=values.map(v=>shortQuantity(v,unit));
@@ -1991,9 +2007,7 @@ function showCompareQuestion(){
   });
 }
 function compareQuantity(c,metric,peers=[c]){
-  const n=compareValue(c,metric);
-  const unit=metric==='population'||metric==='density'?ruby('人','にん'):metric==='area'?'km²':'ドル';
-  return (metric==='density'?'1km² あたり ':'')+shortQuantities(peers.map(c=>compareValue(c,metric)),unit)[peers.indexOf(c)];
+  return cardQuantities(peers.map(c=>compareValue(c,metric)),metric)[peers.indexOf(c)];
 }
 function answerCompare(index){
   if(comparePhase!=='answer')return;
@@ -2005,7 +2019,7 @@ function answerCompare(index){
   $('compareFeedback').textContent=ok?'◎ せいかい！ +1🧱':'せいかいの こっきが ひかっているよ';
   const sorted=q.options.slice().sort((a,b)=>compareValue(b,q.metric)-compareValue(a,q.metric)),max=compareValue(sorted[0],q.metric);
   $('compareGraph').innerHTML=sorted.map(c=>{
-    const v=compareValue(c,q.metric),formula=q.metric==='density'?`<div class="compareFormula">${quantity(c.population,'')} ÷ ${quantity(c.area,'')} ≒ ${v.toLocaleString('ja-JP',{maximumFractionDigits:v<10?1:0})}</div>`:'';
+    const v=compareValue(c,q.metric),formula=q.metric==='density'?`<div class="compareFormula">${cardValue(c.population,'population')} ÷ ${cardValue(c.area,'area')} ≒ ${cardValue(v,'density')}</div>`:'';
     return `<div class="compareBarRow${c.iso2===q.c.iso2?' winner':''}" data-iso="${c.iso2}" data-value="${v}">${flag(c)}<div><div class="compareBarLabel"><span>${countryName(c)}</span><strong>${compareQuantity(c,q.metric,sorted)}</strong></div><div class="compareBarDetail${formula?' hasFormula':''}"><div class="compareBarTrack"><div class="compareBar" style="width:${v/max*100}%"></div></div>${formula}</div></div></div>`;
   }).join('');$('compareGraph').classList.remove('hidden');$('compareNext').classList.remove('hidden');
 }
@@ -2037,7 +2051,6 @@ function makeBattleRound(selectedRegion,difficulty,rng=Math.random){
 function battleScoreText(total=battleQs.length,history=battleHistory,wins=battleWins){return Array.from({length:total},(_,i)=>i>=history.length?'・':history[i]==='win'?'○':history[i]==='draw'?'△':'×').join(' ')+'　'+wins+'しょう';}
 // ===== T2b カードバトル：画面と保存 =====
 let battleQs=[],battleIndex=0,battleWins=0,battleLosses=0,battleDraws=0,battleEarned=0,battlePhase='idle',battleLevel='normal',battleRegion='ぜんぶ',battleHistory=[],battleSession=0,battleTimer=null;
-const battleMetricUnit=m=>m==='area'?'km²':m==='gdp'?'ドル':ruby('人','にん');
 function battleLabel(m){return m==='density'?ruby('人口密度','じんこうみつど'):compareMetricHTML[m];}
 function stopBattle(){battleSession++;clearTimeout(battleTimer);battlePhase='idle';}
 function startBattle(){
@@ -2047,7 +2060,7 @@ function startBattle(){
 function battleCard(c,interactive){
  const hints=['easy','normal'].includes(battleLevel);
  return `<div class="battleIdentity">${flag(c)}<strong>${countryName(c)}</strong></div><div class="battleMetrics">`+COMPARE_METRICS.map(m=>{
- const content=`<span>${battleLabel(m)}</span><strong>${shortQuantity(compareValue(c,m),battleMetricUnit(m))}</strong>`+(hints?`<small aria-label="つよさ ${battleStrength(c,m)}">${'★'.repeat(battleStrength(c,m))}${'☆'.repeat(5-battleStrength(c,m))}</small>`:'');
+ const content=`<span>${battleLabel(m)}</span><strong>${cardQuantity(compareValue(c,m),m)}</strong>`+(hints?`<small aria-label="つよさ ${battleStrength(c,m)}">${'★'.repeat(battleStrength(c,m))}${'☆'.repeat(5-battleStrength(c,m))}</small>`:'');
  return interactive?`<button class="btn battleMetric" data-metric="${m}">${content}</button>`:`<div class="battleMetric">${content}</div>`;
  }).join('')+'</div>';
 }
@@ -2071,8 +2084,8 @@ function revealBattle(metric){
  beep(outcome==='win');$('battleQuiz').classList.remove('revealing');$('battleQuiz').classList.add('answered');$('battleOpponent').innerHTML=battleCard(q.opponent,false);
  $('battleFeedback').textContent=outcome==='win'?'かち！ +1🧱':outcome==='lose'?'まけ… ほかの テーマも みてみよう':'ひきわけ';
  $('battleScore').textContent=battleScoreText();
- const countries=[q.mine,q.opponent],values=countries.map(c=>compareValue(c,metric)),labels=shortQuantities(values,battleMetricUnit(metric)),max=Math.max(...values);
- $('battleReview').innerHTML='<div class="battleGraph"><b>'+battleLabel(metric)+'</b>'+countries.map((c,i)=>`<div class="compareBarRow${outcome!=='draw'&&values[i]===max?' winner':''}">${flag(c)}<div><div class="compareBarLabel"><span>${i===0?'じぶん':'あいて'}</span><strong>${labels[i]}</strong></div><div class="compareBarTrack"><div class="compareBar" style="width:${values[i]/max*100}%"></div></div></div></div>`).join('')+'</div>'+`<div class="battleOther"><b>ほかの テーマなら？</b><table><thead><tr><th>テーマ</th><th>じぶん</th><th>あいて</th><th>しょうぶ</th></tr></thead><tbody>`+COMPARE_METRICS.map(m=>{const labels=shortQuantities(countries.map(c=>compareValue(c,m)),battleMetricUnit(m)),r=battleOutcome(q.mine,q.opponent,m);return `<tr class="${m===metric?'selected':''}"><th>${battleLabel(m)}</th><td>${labels[0]}</td><td>${labels[1]}</td><td>${r==='win'?'○':r==='lose'?'×':'△'}</td></tr>`;}).join('')+'</tbody></table></div>';
+ const countries=[q.mine,q.opponent],values=countries.map(c=>compareValue(c,metric)),labels=cardQuantities(values,metric),max=Math.max(...values);
+ $('battleReview').innerHTML='<div class="battleGraph"><b>'+battleLabel(metric)+'</b>'+countries.map((c,i)=>`<div class="compareBarRow${outcome!=='draw'&&values[i]===max?' winner':''}">${flag(c)}<div><div class="compareBarLabel"><span>${i===0?'じぶん':'あいて'}</span><strong>${labels[i]}</strong></div><div class="compareBarTrack"><div class="compareBar" style="width:${values[i]/max*100}%"></div></div></div></div>`).join('')+'</div>'+`<div class="battleOther"><b>ほかの テーマなら？</b><table><thead><tr><th>テーマ</th><th>じぶん</th><th>あいて</th><th>しょうぶ</th></tr></thead><tbody>`+COMPARE_METRICS.map(m=>{const labels=cardQuantities(countries.map(c=>compareValue(c,m)),m),r=battleOutcome(q.mine,q.opponent,m);return `<tr class="${m===metric?'selected':''}"><th>${battleLabel(m)}</th><td>${labels[0]}</td><td>${labels[1]}</td><td>${r==='win'?'○':r==='lose'?'×':'△'}</td></tr>`;}).join('')+'</tbody></table></div>';
  $('battleReview').classList.remove('hidden');$('battleNext').classList.remove('hidden');
 }
 function nextBattle(){
@@ -2198,7 +2211,7 @@ let densityRegion='ぜんぶ', densityLevel='normal', densityInput='';
 const densityNumber = value => value.toLocaleString('ja-JP',{maximumFractionDigits:value<10?1:0,useGrouping:false});
 const densityKeep = text => '<span class="densityKeep">'+text+'</span>';
 function densityQuantity(number) {
-  return densityKeep(numberWords(number).replace(/千/g,ruby('千','せん')));
+  return densityKeep(numberWords(number));
 }
 function densityPeople(number) {
   return number===1 || number===2 ? ruby(number+'人',number===1?'ひとり':'ふたり') : shortQuantity(number,ruby('人','にん'));
@@ -2232,7 +2245,7 @@ function showDensityQuestion() {
   $('densityChoices').innerHTML=q.kind==='B'?q.options.map(n=>`<button class="btn" data-density-choice="${n}">やく ${densityPeople(n)}</button>`).join(''):'';
   $('densityEntry').classList.toggle('hidden',q.kind!=='C'); $('densityInput').textContent='□';
   $('densityHintBtn').classList.toggle('hidden',q.kind==='A');
-  $('densityHint').replaceChildren(); $('densityHint').classList.add('hidden');
+  $('densityHint').replaceChildren(); $('densityHint').classList.add('hidden');$('densityQuiz').classList.remove('hintOpen');
   $('densityReview').replaceChildren(); $('densityReview').classList.add('hidden');
   $('densityFeedback').textContent=''; $('densityNext').classList.add('hidden');
 }
@@ -2243,9 +2256,9 @@ function showDensityHint() {
   let html=ruby('人口','じんこう')+'を '+ruby('面積','めんせき')+'で わると、1km²あたりの '+ruby('人数','にんずう')+'が でるよ。';
   if (c.area>=10000) {
     const format=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2,useGrouping:false});
-    html += '<br>「まん」で そろえると（やく）<br><span>'+format(c.population/10000)+' <s>まん</s> ÷ '+format(c.area/10000)+' <s>まん</s></span><br>だいたい '+shortQuantity(densityOneDigit(densityValue(c)),ruby('人','にん'));
+    html += '<br>「'+ruby('万','まん')+'」で そろえると（やく）<br><span>'+format(c.population/10000)+' <s>'+ruby('万','まん')+'</s> ÷ '+format(c.area/10000)+' <s>'+ruby('万','まん')+'</s></span><br>だいたい '+shortQuantity(densityOneDigit(densityValue(c)),ruby('人','にん'));
   }
-  $('densityHint').innerHTML=html; $('densityHint').classList.toggle('hidden');
+  $('densityHint').innerHTML=html; $('densityQuiz').classList.toggle('hintOpen',!$('densityHint').classList.toggle('hidden'));
 }
 
 function densityKey(key) {
@@ -2281,7 +2294,7 @@ function answerDensity(selected) {
   $('densityQuiz').classList.add('answered');
   $('densityCards').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('correct',b.dataset.densityCountry===q.answer);});
   $('densityChoices').querySelectorAll('button').forEach(b=>{b.disabled=true;b.classList.toggle('correct',+b.dataset.densityChoice===q.answer);b.classList.toggle('wrong',+b.dataset.densityChoice===selected&&!ok);});
-  $('densityEntry').classList.add('hidden');$('densityHintBtn').classList.add('hidden');$('densityHint').classList.add('hidden');
+  $('densityEntry').classList.add('hidden');$('densityHintBtn').classList.add('hidden');$('densityHint').classList.add('hidden');$('densityQuiz').classList.remove('hintOpen');
   const verdict=q.kind==='C'?(grade==='exact'?'ぴったり！':grade==='rough'?'ざっくり せいかい！':'もういちど ずを みよう'):ok?'○ せいかい！':'こたえを たしかめよう';
   $('densityFeedback').innerHTML=(q.kind==='C'?'きみの こたえ：'+selected+' → ほんとうは '+densityNumber(densityValue(q.countries[0]))+'（'+verdict+'）':verdict)+(ok?' +1🧱':'');
   const sharedUnit=q.kind==='A'?densityDotModel(Math.max(...q.countries.map(densityValue))).unit:undefined;
